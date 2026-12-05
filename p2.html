@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光茶饮 · 在线点单</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--cream:#fdf8f1;--brown:#3b2a20;--milk:#e8d9c5;--accent:#c8734c;--green:#5b8c6e}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--cream);color:var(--brown);padding-bottom:96px}
+.app{max-width:520px;margin:0 auto;background:#fff;min-height:100vh;position:relative}
+
+/* 头图 */
+.cover{position:relative;height:250px;overflow:hidden;background:linear-gradient(140deg,#4a3428,#8a5f42 55%,#c8734c)}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 22%,rgba(255,235,200,.45),transparent 55%)}
+.cover .txt{position:absolute;left:24px;bottom:26px;z-index:2;color:#fff}
+.cover h1{font-size:26px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:9px}
+.cover .open{font-size:11px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:3px 9px;border-radius:999px;font-weight:600;letter-spacing:0}
+.cover p{margin-top:9px;font-size:12.5px;opacity:.82;line-height:1.7}
+.cover .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.b1{width:170px;height:170px;right:-40px;top:-40px}
+.b2{width:110px;height:110px;right:60px;top:90px;background:rgba(255,255,255,.06)}
+
+/* 胶囊导航 */
+.tabs{position:sticky;top:0;z-index:20;background:#fff;display:flex;gap:8px;padding:12px 16px;overflow-x:auto;box-shadow:0 1px 0 #f0e8de;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 16px;border-radius:999px;background:#f6efe6;color:#8b7663;font-size:13px;font-weight:600;cursor:pointer;transition:.22s;border:0;font-family:inherit}
+.tab.on{background:var(--brown);color:#fff}
+
+/* 商品 */
+.list{padding:6px 16px 20px}
+.cat{font-size:12px;font-weight:800;letter-spacing:2px;color:#b3a291;margin:22px 0 12px}
+.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed #f0e8de}
+.item:last-child{border-bottom:0}
+.thumb{width:76px;height:76px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;overflow:hidden}
+.t1{background:linear-gradient(150deg,#f3e3d0,#e0c3a2)}
+.t2{background:linear-gradient(150deg,#d9e8dc,#aecdb6)}
+.t3{background:linear-gradient(150deg,#f5e0e6,#e3b8c6)}
+.t4{background:linear-gradient(150deg,#e2e6f2,#b9c2dc)}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.info h3{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.badge{font-size:10px;font-weight:700;color:#fff;background:var(--accent);padding:2px 6px;border-radius:4px;letter-spacing:0}
+.badge.g{background:var(--green)}
+.info p{font-size:12px;color:#a2917f;margin-top:5px;line-height:1.5}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.price{font-size:16px;font-weight:900;color:var(--accent)}
+.price small{font-size:11px;font-weight:600}
+.add{width:28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;border:0;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;font-family:inherit}
+.add:active{transform:scale(.88)}
+.qty{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800}
+.qty button{width:24px;height:24px;border-radius:50%;border:1.5px solid #e5d9cb;background:#fff;color:var(--brown);font-size:15px;cursor:pointer;line-height:1;font-family:inherit}
+.qty button:active{background:#f6efe6}
+
+/* 底栏 */
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:#fff;border-top:1px solid #f0e8de;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;z-index:30}
+.cart{display:flex;align-items:center;gap:10px;flex:1}
+.ico{width:46px;height:46px;border-radius:50%;background:var(--brown);display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;transition:.3s}
+.ico.pump{animation:pump .4s}
+@keyframes pump{0%,100%{transform:scale(1)}45%{transform:scale(1.16)}}
+.dot{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff;transform:scale(0);transition:.28s cubic-bezier(.34,1.56,.64,1)}
+.dot.show{transform:scale(1)}
+.total{font-size:11px;color:#a2917f;line-height:1.4}
+.total b{display:block;font-size:19px;color:var(--brown);font-weight:900}
+.pay{padding:13px 28px;border-radius:999px;border:0;background:var(--brown);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.22s}
+.pay:disabled{background:#e5d9cb;cursor:not-allowed}
+.pay:not(:disabled):active{transform:scale(.96)}
+
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(30,20,14,.42);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.28s;z-index:40}
+.mask.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);background:rgba(30,20,14,.9);color:#fff;padding:16px 26px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;text-align:center;line-height:1.7}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="cover">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="txt">
+      <h1>拾光茶饮 <span class="open">营业中</span></h1>
+      <p>手作鲜奶茶 · 现煮茶底 · 校园店<br>今日主推：桂花乌龙鲜奶</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-c="all">全部</button>
+    <button class="tab" data-c="milk">鲜奶茶</button>
+    <button class="tab" data-c="tea">纯茶</button>
+    <button class="tab" data-c="fruit">果茶</button>
+    <button class="tab" data-c="snack">小食</button>
+  </div>
+
+  <div class="list" id="list"></div>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="toast" id="toast"></div>
+
+<div class="bar">
+  <div class="cart">
+    <div class="ico" id="ico">🧋<span class="dot" id="dot">0</span></div>
+    <div class="total">合计<b>¥<span id="sum">0</span></b></div>
+  </div>
+  <button class="pay" id="pay" disabled>去结算</button>
+</div>
+
+<script>
+const DATA = [
+  {cat:'milk',icon:'🧋',cls:'t1',name:'桂花乌龙鲜奶',desc:'现煮乌龙 + 鲜奶 + 手打桂花蜜',price:15,badge:'招牌',bc:''},
+  {cat:'milk',icon:'🥛',cls:'t1',name:'黑糖珍珠鲜奶',desc:'手炒黑糖 · 珍珠现煮 · 每日限量',price:16,badge:'热销',bc:'g'},
+  {cat:'tea',icon:'🍵',cls:'t2',name:'鸭屎香单丛',desc:'冷泡 8 小时 · 回甘清冽 · 0 糖',price:12,badge:'',bc:''},
+  {cat:'tea',icon:'🌿',cls:'t2',name:'茉莉绿茶',desc:'三窨茉莉 · 清爽解腻',price:10,badge:'',bc:''},
+  {cat:'fruit',icon:'🍑',cls:'t3',name:'满杯蜜桃乌龙',desc:'整颗水蜜桃 · 现切现打 · 当季限定',price:18,badge:'当季',bc:''},
+  {cat:'fruit',icon:'🍋',cls:'t3',name:'手打柠檬茶',desc:'香水柠檬 · 冰摇 30 秒',price:14,badge:'',bc:''},
+  {cat:'snack',icon:'🥐',cls:'t4',name:'可颂三明治',desc:'现烤可颂 · 火腿芝士蛋',price:13,badge:'',bc:''},
+  {cat:'snack',icon:'🍰',cls:'t4',name:'巴斯克芝士',desc:'现切 · 冷藏 4 小时以上',price:16,badge:'新品',bc:'g'}
+];
+
+const cart = {};       // id -> qty
+const listEl = document.getElementById('list');
+let filter = 'all';
+
+function render(){
+  const arr = DATA.map((d,i)=>({...d,i})).filter(d=> filter==='all' || d.cat===filter);
+  listEl.innerHTML = arr.map(d=>{
+    const q = cart[d.i] || 0;
+    const ctrl = q>0
+      ? `<div class="qty"><button onclick="chg(${d.i},-1)">−</button><span>${q}</span><button onclick="chg(${d.i},1)">+</button></div>`
+      : `<button class="add" onclick="chg(${d.i},1)">+</button>`;
+    return `<div class="item">
+      <div class="thumb ${d.cls}">${d.icon}</div>
+      <div class="info">
+        <div>
+          <h3>${d.name}${d.badge?`<span class="badge ${d.bc}">${d.badge}</span>`:''}</h3>
+          <p>${d.desc}</p>
+        </div>
+        <div class="row"><span class="price"><small>¥</small>${d.price}</span>${ctrl}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function chg(i, n){
+  cart[i] = Math.max(0, (cart[i]||0) + n);
+  if(!cart[i]) delete cart[i];
+  render(); sync();
+  if(n>0) pulse();
+}
+
+let pulseTimer;
+function pulse(){
+  const ico = document.getElementById('ico');
+  ico.classList.remove('pump');
+  void ico.offsetWidth;
+  ico.classList.add('pump');
+}
+
+function sync(){
+  let count = 0, sum = 0;
+  for(const k in cart){
+    count += cart[k];
+    sum += cart[k] * DATA[k].price;
+  }
+  const dot = document.getElementById('dot');
+  dot.textContent = count;
+  dot.classList.toggle('show', count>0);
+  document.getElementById('sum').textContent = sum;
+  const pay = document.getElementById('pay');
+  pay.disabled = count===0;
+  pay.textContent = count>0 ? `去结算 (${count})` : '去结算';
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    filter = t.dataset.c;
+    render();
+  };
+});
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.innerHTML = msg;
+  el.classList.add('on');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove('on'), 2200);
+}
+
+document.getElementById('pay').onclick = ()=>{
+  let lines = [];
+  for(const k in cart) lines.push(`${DATA[k].name} ×${cart[k]}`);
+  const total = document.getElementById('sum').textContent;
+  toast(`已提交订单<br><span style="font-size:12px;opacity:.75;font-weight:400">${lines.join(' / ')}<br>共 ¥${total} · 制作中约 8 分钟</span>`);
+  setTimeout(()=>{
+    for(const k in cart) delete cart[k];
+    render(); sync();
+  }, 1400);
+};
+
+render(); sync();
+</script>
+</body>
+</html>

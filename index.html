@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端页面定制 · 作品集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0d1117;--sub:#5c6675;--line:#e8ebf0;--acc:#2f6bff;--bg:#fff;--soft:#f6f8fb}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:900;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;gap:9px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(47,107,255,.14)}
+.nav nav{display:flex;gap:26px;align-items:center}
+.nav a{font-size:13.5px;color:var(--sub);text-decoration:none;transition:.2s}
+.nav a:hover{color:var(--acc)}
+.nav .cta{padding:9px 18px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700}
+.nav .cta:hover{color:#fff;background:var(--acc)}
+
+/* hero */
+.hero{padding:76px 0 62px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.09),transparent 66%);right:-180px;top:-220px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--acc);background:rgba(47,107,255,.08);padding:6px 13px;border-radius:99px}
+h1{margin-top:22px;font-size:clamp(34px,6vw,58px);line-height:1.14;font-weight:900;letter-spacing:-1.5px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{margin-top:22px;font-size:16px;line-height:1.95;color:var(--sub);max-width:560px}
+.points{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pt{font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:8px;background:var(--soft);color:#39414f;border:1px solid var(--line)}
+.pt b{color:var(--acc)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.btn{padding:13px 28px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;transition:.24s;border:1px solid transparent}
+.btn.pri{background:var(--acc);color:#fff;box-shadow:0 8px 22px rgba(47,107,255,.28)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(47,107,255,.34)}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sec:hover{border-color:var(--acc);color:var(--acc)}
+
+/* 作品 */
+section{padding:64px 0}
+.sec-head{margin-bottom:36px}
+.tag{font-size:12px;font-weight:800;letter-spacing:2.5px;color:var(--acc);margin-bottom:10px}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.8px}
+.sec-head p{margin-top:12px;font-size:14.5px;color:var(--sub);line-height:1.85;max-width:600px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.32s cubic-bezier(.16,1,.3,1);text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 46px rgba(13,17,23,.11);border-color:transparent}
+.thumb{aspect-ratio:16/10;overflow:hidden;background:var(--soft);position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:.5s}
+.card:hover .thumb img{transform:scale(1.045)}
+.badge{position:absolute;top:12px;left:12px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px;background:rgba(13,17,23,.82);color:#fff;backdrop-filter:blur(4px);letter-spacing:.5px}
+.badge.hot{background:var(--acc)}
+.cbody{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.cbody h3{font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cbody h3 span{font-size:11.5px;font-weight:700;color:var(--acc);white-space:nowrap}
+.cbody p{margin-top:8px;font-size:13px;color:var(--sub);line-height:1.75;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tags i{font-style:normal;font-size:11px;padding:3px 8px;border-radius:5px;background:var(--soft);color:#5c6675;border:1px solid var(--line)}
+
+/* 报价 */
+.price-sec{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
+.pcard{background:#fff;border-radius:14px;padding:26px 24px;border:1px solid var(--line);position:relative;transition:.28s}
+.pcard:hover{box-shadow:0 14px 34px rgba(13,17,23,.08);transform:translateY(-4px)}
+.pcard.best{border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,107,255,.08)}
+.pcard .pin{position:absolute;top:-11px;right:20px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;padding:4px 11px;border-radius:6px}
+.pcard h4{font-size:14px;font-weight:800;color:var(--sub);letter-spacing:.5px}
+.pcard .amount{margin:14px 0 4px;font-size:32px;font-weight:900;letter-spacing:-1px}
+.pcard .amount small{font-size:14px;font-weight:700;color:var(--sub)}
+.pcard .unit{font-size:12px;color:var(--sub);margin-bottom:16px}
+.pcard ul{list-style:none;display:grid;gap:9px}
+.pcard li{font-size:12.8px;color:#3c4453;padding-left:20px;position:relative;line-height:1.6}
+.pcard li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:900;font-size:12px}
+
+/* 流程 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:34px;counter-reset:s}
+.step{position:relative;padding-top:44px}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:0;left:0;font-size:26px;font-weight:900;color:rgba(47,107,255,.18);letter-spacing:-1px}
+.step h4{font-size:15px;font-weight:800;margin-bottom:8px}
+.step p{font-size:13px;color:var(--sub);line-height:1.8}
+
+/* 联系 */
+.contact{background:var(--ink);color:#fff;border-radius:22px;padding:56px 44px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden;margin:20px 0 60px}
+.contact::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.4),transparent 66%);right:-120px;bottom:-220px}
+.contact h2{position:relative;z-index:2;font-size:clamp(22px,3.2vw,30px)}
+.contact p{position:relative;z-index:2;margin-top:12px;font-size:14px;color:rgba(255,255,255,.6);line-height:1.8;max-width:440px}
+.contact .btn{position:relative;z-index:2;background:#fff;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:12.5px;color:#98a1af;text-align:center;line-height:1.9}
+
+@media(max-width:700px){
+ .nav nav a:not(.cta){display:none}
+ .hero{padding:52px 0 44px}
+ section{padding:48px 0}
+ .contact{padding:40px 26px;border-radius:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><i></i>前端页面定制</div>
+    <nav>
+      <a href="#works">作品</a>
+      <a href="#price">报价</a>
+      <a href="#flow">流程</a>
+      <a href="#contact" class="cta">联系我</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">HTML · CSS · JAVASCRIPT</div>
+    <h1>把你的想法<br>变成能点开<em>就能用</em>的页面</h1>
+    <p class="lead">作业页面、社团宣传、活动落地页、店铺点单、纪念日互动——单文件交付、手机端适配、24 小时内可拿。做完全部源码归你。</p>
+    <div class="points">
+      <div class="pt">✓ <b>24 小时</b>交付</div>
+      <div class="pt">✓ <b>手机端</b>适配</div>
+      <div class="pt">✓ <b>赠上线</b>链接</div>
+      <div class="pt">✓ 含 <b>2 次</b>改稿</div>
+      <div class="pt">✓ 源码全交</div>
+    </div>
+    <div class="btns">
+      <a href="#works" class="btn pri">先看作品 →</a>
+      <a href="#price" class="btn sec">看报价</a>
+    </div>
+  </div>
+</div>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">PORTFOLIO</div>
+      <h2>五个可以直接点开的作品</h2>
+      <p>每一个都是真实可运行的页面，点进去能交互，不是效果图。手机上打开也一样正常。</p>
+    </div>
+
+    <div class="grid">
+      <a class="card" href="p1.html" target="_blank">
+        <div class="thumb"><span class="badge hot">动效</span><img src="img/1.png" alt="社团招新页"></div>
+        <div class="cbody">
+          <h3>社团招新宣传页 <span>静态 ¥80 起</span></h3>
+          <p>星空粒子背景 + 滚动渐入动画，适合社团纳新、活动宣传、比赛报名。</p>
+          <div class="tags"><i>响应式</i><i>滚动动画</i><i>报名表单</i></div>
+        </div>
+      </a>
+
+      <a class="card" href="p2.html" target="_blank">
+        <div class="thumb"><span class="badge">交互</span><img src="img/2.png" alt="奶茶店点单页"></div>
+        <div class="cbody">
+          <h3>奶茶店移动端点单页 <span>动态 ¥160 起</span></h3>
+          <p>分类筛选、加购、实时算价、结算弹层。适合校园周边店铺做线上点单。</p>
+          <div class="tags"><i>购物车逻辑</i><i>移动端优先</i><i>分类筛选</i></div>
+        </div>
+      </a>
+
+      <a class="card" href="p3.html" target="_blank">
+        <div class="thumb"><span class="badge">互动</span><img src="img/3.png" alt="生日祝福页"></div>
+        <div class="cbody">
+          <h3>生日 / 纪念日互动页 <span>动态 ¥120 起</span></h3>
+          <p>粒子星空、打字机文案、礼盒开箱、点击撒心。生日、表白、周年纪念都能用。</p>
+          <div class="tags"><i>Canvas 粒子</i><i>打字机</i><i>可改文案</i></div>
+        </div>
+      </a>
+
+      <a class="card" href="p4.html" target="_blank">
+        <div class="thumb"><span class="badge hot">课程设计</span><img src="img/4.png" alt="学生信息管理系统"></div>
+        <div class="cbody">
+          <h3>学生信息管理系统 <span>动态 ¥200 起</span></h3>
+          <p>增删改查、搜索筛选、列排序、分页、数据本地持久化。Web 课程设计的标准形态。</p>
+          <div class="tags"><i>CRUD</i><i>表格排序</i><i>分页</i><i>localStorage</i></div>
+        </div>
+      </a>
+
+      <a class="card" href="p5.html" target="_blank">
+        <div class="thumb"><span class="badge">简历</span><img src="img/5.png" alt="个人简历主页"></div>
+        <div class="cbody">
+          <h3>个人简历主页 <span>静态 ¥100 起</span></h3>
+          <p>两栏排版、技能进度条、项目时间线，一键打印成 A4 PDF。求职、竞选、评优都能用。</p>
+          <div class="tags"><i>可打印 A4</i><i>响应式</i><i>一键导出 PDF</i></div>
+        </div>
+      </a>
+
+      <div class="card" style="border-style:dashed;align-items:center;justify-content:center;display:flex;background:var(--soft)">
+        <div style="text-align:center;padding:40px 24px">
+          <div style="font-size:30px;opacity:.28">✚</div>
+          <div style="font-size:14px;font-weight:800;margin-top:10px">你的需求</div>
+          <div style="font-size:12.5px;color:var(--sub);margin-top:7px;line-height:1.7">说清楚要什么，<br>当天给方案</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price" class="price-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">PRICING</div>
+      <h2>明码标价，不玩套路</h2>
+      <p>价格含源码 + 手机适配 + 2 次改稿。加急 24 小时内交付 +50%。</p>
+    </div>
+
+    <div class="pgrid">
+      <div class="pcard">
+        <h4>静态单页</h4>
+        <div class="amount"><small>¥</small>80<small> 起</small></div>
+        <div class="unit">1–2 天交付</div>
+        <ul>
+          <li>纯展示，无交互</li>
+          <li>响应式 + 手机适配</li>
+          <li>完整源码交付</li>
+          <li>含 2 次改稿</li>
+        </ul>
+      </div>
+
+      <div class="pcard best">
+        <div class="pin">最多人选</div>
+        <h4>动态交互页</h4>
+        <div class="amount"><small>¥</small>160<small> 起</small></div>
+        <div class="unit">2–3 天交付</div>
+        <ul>
+          <li>JS 交互逻辑</li>
+          <li>表单校验 / 数据渲染</li>
+          <li>动效与过渡</li>
+          <li>赠线上可访问链接</li>
+        </ul>
+      </div>
+
+      <div class="pcard">
+        <h4>整套站点</h4>
+        <div class="amount"><small>¥</small>400<small> 起</small></div>
+        <div class="unit">3–5 天交付</div>
+        <ul>
+          <li>3–6 个页面</li>
+          <li>导航与统一视觉</li>
+          <li>多页数据联动</li>
+          <li>赠部署上线</li>
+        </ul>
+      </div>
+
+      <div class="pcard">
+        <h4>课程设计 / 作业</h4>
+        <div class="amount"><small>¥</small>200<small> 起</small></div>
+        <div class="unit">按复杂度报价</div>
+        <ul>
+          <li>CRUD / 管理系统</li>
+          <li>数据可视化</li>
+          <li>附代码注释与说明</li>
+          <li>可讲解实现思路</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">HOW IT WORKS</div>
+      <h2>四步拿到页面</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h4>说需求</h4>
+        <p>发我参考链接或截图，说清楚用途、要几个页面、什么时候要。10 分钟给报价。</p>
+      </div>
+      <div class="step">
+        <h4>付定金</h4>
+        <p>确认后付 50% 定金开始做，剩余交付时结。金额小的可以做完再付。</p>
+      </div>
+      <div class="step">
+        <h4>看预览</h4>
+        <p>做好先发截图或录屏给你确认，不满意改，含 2 次免费调整。</p>
+      </div>
+      <div class="step">
+        <h4>收源码</h4>
+        <p>确认后发完整文件 + 上线链接，源码归你，后续自己也能改。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact" id="contact">
+    <div>
+      <h2>有需求？直接说。</h2>
+      <p>把参考网站、要几个页面、大概什么时候要，三句话说清楚就能报价。当天回。</p>
+    </div>
+    <a href="#" class="btn" onclick="alert('这里放你的微信二维码图片\n把 <img> 换成自己的二维码即可');return false;">加微信聊 →</a>
+  </div>
+</div>
+
+<footer>
+  本页为作品集模板 · 所有作品均为演示用途，数据为虚构<br>
+  HTML / CSS / JavaScript · 单文件交付 · 无框架依赖
+</footer>
+
+</body>
+</html>

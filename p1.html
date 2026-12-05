@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星野天文社 · 2026 招新</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0b0e1a;--gold:#f5c451;--violet:#7c5cff;--paper:#f7f5f2}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* 顶部 */
+header{position:fixed;top:0;left:0;right:0;z-index:99;padding:16px 0;transition:.4s}
+header.solid{background:rgba(247,245,242,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--violet),var(--gold),var(--violet));display:block}
+.nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:26px;opacity:.7;transition:.25s}
+.nav a:hover{opacity:1}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:.28s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,14,26,.24)}
+.btn.gold{background:var(--gold);color:#241a00}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.sky{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 0%,#262b52 0%,#0b0e1a 60%)}
+.stars{position:absolute;inset:0}
+.star{position:absolute;background:#fff;border-radius:50%;animation:tw 3s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.hero .wrap{position:relative;z-index:2;color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:3px;color:var(--gold);margin-bottom:26px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
+h1{font-size:clamp(40px,7vw,82px);line-height:1.05;font-weight:900;letter-spacing:-2px}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{margin-top:26px;font-size:clamp(15px,1.8vw,18px);line-height:1.9;color:rgba(255,255,255,.72);max-width:520px}
+.hero-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.outline{border:1px solid rgba(255,255,255,.35);color:#fff;background:transparent}
+.outline:hover{background:rgba(255,255,255,.1)}
+.meta{margin-top:56px;display:flex;gap:44px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.55)}
+.meta b{display:block;font-size:26px;color:#fff;font-weight:800;margin-bottom:4px}
+
+/* 通用 */
+section{padding:110px 0}
+.tag{font-size:12px;letter-spacing:3px;color:var(--violet);font-weight:700;margin-bottom:14px}
+h2{font-size:clamp(28px,4vw,44px);letter-spacing:-1px;font-weight:900;line-height:1.2}
+.lead{margin-top:16px;font-size:16px;line-height:1.9;color:#5a5c6b;max-width:600px}
+
+.reveal{opacity:0;transform:translateY(34px);transition:.9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:56px}
+.card{background:#fff;border-radius:20px;padding:34px 30px;box-shadow:0 2px 40px rgba(11,14,26,.06);transition:.4s cubic-bezier(.16,1,.3,1);border:1px solid rgba(11,14,26,.05)}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(11,14,26,.12)}
+.card .num{font-size:13px;font-weight:800;color:var(--violet);letter-spacing:2px}
+.card h3{margin:16px 0 12px;font-size:21px;font-weight:800}
+.card p{font-size:14.5px;line-height:1.85;color:#666a7a}
+
+/* 时间线 */
+.tl{margin-top:60px;border-left:2px solid rgba(11,14,26,.1);padding-left:34px}
+.tl-item{position:relative;padding-bottom:44px}
+.tl-item::before{content:"";position:absolute;left:-42px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #fff}
+.tl-item h4{font-size:18px;font-weight:800;margin-bottom:8px}
+.tl-item span{font-size:12.5px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.tl-item p{margin-top:8px;font-size:14.5px;line-height:1.85;color:#666a7a}
+
+/* 报名 */
+.join{background:var(--ink);color:#fff;border-radius:32px;padding:70px 40px;text-align:center;position:relative;overflow:hidden}
+.join::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.5),transparent 65%);top:-260px;right:-160px}
+.join h2{position:relative;z-index:2}
+.join p{position:relative;z-index:2;margin-top:18px;color:rgba(255,255,255,.66);font-size:15px;line-height:1.9}
+.form{position:relative;z-index:2;margin:38px auto 0;max-width:440px;display:flex;gap:10px;flex-wrap:wrap}
+.form input{flex:1 1 220px;padding:15px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-size:14.5px;outline:none}
+.form input::placeholder{color:rgba(255,255,255,.4)}
+.form input:focus{border-color:var(--gold)}
+.form button{padding:15px 30px;border-radius:999px;border:0;background:var(--gold);color:#241a00;font-weight:800;font-size:14.5px;cursor:pointer;transition:.25s}
+.form button:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(245,196,81,.35)}
+.tip{position:relative;z-index:2;margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.4)}
+footer{padding:48px 0;text-align:center;font-size:13px;color:#9a9cab}
+
+@media(max-width:640px){
+ .nav a{display:none}
+ section{padding:76px 0}
+ .hero{padding-top:100px}
+ .join{padding:52px 22px;border-radius:24px}
+ .meta{gap:28px}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <div class="logo"><i></i>星野天文社</div>
+    <nav>
+      <a href="#about">关于我们</a>
+      <a href="#works">活动</a>
+      <a href="#flow">招新流程</a>
+      <a href="#join" class="btn" style="margin-left:26px">立即报名</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal">2026 秋季纳新 · 第 12 届</div>
+    <h1 class="reveal">把抬头<em>看星星</em><br>变成一件正经事</h1>
+    <p class="sub reveal">我们是一群把望远镜扛上山的人。每周一次观测、每学期一次远征、每年一次流星雨通宵。不需要基础，只需要你愿意抬头。</p>
+    <div class="hero-cta reveal">
+      <a href="#join" class="btn gold">加入我们</a>
+      <a href="#about" class="btn outline">看看我们在做什么</a>
+    </div>
+    <div class="meta reveal">
+      <div><b>128</b>在册社员</div>
+      <div><b>36</b>次年度观测</div>
+      <div><b>7</b>台公用望远镜</div>
+      <div><b>0</b>门槛</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="tag reveal">ABOUT US</div>
+    <h2 class="reveal">四个部门，<br>总有一个位置留给你</h2>
+    <p class="lead reveal">不要求你会用望远镜，也不要求你懂天体物理。我们更看重的是：你愿不愿意在凌晨三点爬起来，只为看一眼银河。</p>
+
+    <div class="grid">
+      <div class="card reveal">
+        <div class="num">01</div>
+        <h3>观测组</h3>
+        <p>负责每周例行观测、设备调试与维护。从认星开始教，一学期能独立操作赤道仪。</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">02</div>
+        <h3>摄影组</h3>
+        <p>深空摄影、星轨、延时。社团有全套器材可借用，出片直接进社团年度影集。</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">03</div>
+        <h3>科普组</h3>
+        <p>进中小学做天文科普课，运营社团公众号。表达能力强的人在这里成长最快。</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">04</div>
+        <h3>技术组</h3>
+        <p>写观测排期系统、处理原始图像、维护社团网站。会一点代码就能上手。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works" style="background:#fff">
+  <div class="wrap">
+    <div class="tag reveal">ACTIVITIES</div>
+    <h2 class="reveal">这一年我们会做这些</h2>
+    <p class="lead reveal">所有活动对社员免费，器材由社团提供。</p>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="num">每周</div>
+        <h3>例行观测夜</h3>
+        <p>每周五晚 20:00，操场东侧。天气好就上器材，天气差就在活动室讲星图。</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">每学期</div>
+        <h3>远郊远征</h3>
+        <p>包车去光污染等级 3 级以下的山区，通宵观测，社团承担交通与住宿。</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">每年 12 月</div>
+        <h3>双子座流星雨</h3>
+        <p>社团年度最大的活动。去年 60 多人一起在山上待到天亮。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="tag reveal">HOW TO JOIN</div>
+    <h2 class="reveal">三步，一周内完成</h2>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <span>STEP 01</span>
+        <h4>填报名表</h4>
+        <p>下方表单留个手机号就行，不需要作品，不需要面试准备。</p>
+      </div>
+      <div class="tl-item reveal">
+        <span>STEP 02</span>
+        <h4>来一次观测夜</h4>
+        <p>我们会在周五前短信通知集合时间地点。来了就算半个社员。</p>
+      </div>
+      <div class="tl-item reveal">
+        <span>STEP 03</span>
+        <h4>选一个部门</h4>
+        <p>体验过一次之后再决定去哪组，随时可以换。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join" style="padding-top:0">
+  <div class="wrap">
+    <div class="join reveal">
+      <h2>这周五，一起来看星星</h2>
+      <p>留下手机号，我们会在活动前一天通知你集合地点。</p>
+      <form class="form" onsubmit="event.preventDefault();this.innerHTML='<div style=&quot;color:#f5c451;font-weight:800;font-size:17px&quot;>✓ 报名成功，周五见！</div>'">
+        <input type="tel" placeholder="你的手机号" required pattern="[0-9]{11}">
+        <button type="submit">提交报名</button>
+      </form>
+      <div class="tip">我们不会把你的号码用于任何其他用途</div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 星野天文社 · 武汉华夏理工学院 · 本页为设计演示</footer>
+
+<script>
+// 星空生成
+(function(){
+  const box = document.getElementById('stars');
+  let html = '';
+  for(let i=0;i<140;i++){
+    const s = (Math.random()*2+0.6).toFixed(2);
+    html += `<span class="star" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(2)}s"></span>`;
+  }
+  box.innerHTML = html;
+})();
+
+// 顶栏滚动变色
+const hd = document.getElementById('hd');
+addEventListener('scroll', ()=> hd.classList.toggle('solid', scrollY > 60));
+
+// 滚动渐入
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.15, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay = (i%4)*0.08 + 's';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
