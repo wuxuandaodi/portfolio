@@ -3,13 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="网页定制：作业页、社团招新、活动落地、店铺点单、课设系统。30 元起，当天出稿，手机适配，源码全交。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="前端页面定制 · 作品集">
-<meta property="og:description" content="5 个能直接点开的作品，不是截图。30 元起，当天出稿，手机端适配。">
-<meta property="og:image" content="https://wuxuandaodi.github.io/portfolio/img/og-cover.png">
-<meta property="og:url" content="https://wuxuandaodi.github.io/portfolio/">
-<meta name="twitter:card" content="summary_large_image">
 <title>星野天文社 · 2026 招新</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -23,11 +16,12 @@ header{position:fixed;top:0;left:0;right:0;z-index:99;padding:16px 0;transition:
 header.solid{background:rgba(247,245,242,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
 .nav{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
-.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--violet),var(--gold),var(--violet));display:block}
+.logo i{width:20px;height:20px;border-radius:50%;border:1px solid var(--gold);position:relative;display:block}
+.logo i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--gold);opacity:.85}
 .nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:26px;opacity:.7;transition:.25s}
 .nav a:hover{opacity:1}
-.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:.28s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,14,26,.24)}
+.btn{display:inline-block;padding:11px 24px;border-radius:2px;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;letter-spacing:.5px;transition:.28s}
+.btn:hover{background:#1b2438}
 .btn.gold{background:var(--gold);color:#241a00}
 
 /* Hero */
@@ -39,8 +33,8 @@ header.solid{background:rgba(247,245,242,.86);backdrop-filter:blur(14px);box-sha
 .hero .wrap{position:relative;z-index:2;color:#fff}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:3px;color:var(--gold);margin-bottom:26px}
 .eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
-h1{font-size:clamp(40px,7vw,82px);line-height:1.05;font-weight:900;letter-spacing:-2px}
-h1 em{font-style:normal;color:var(--gold)}
+h1{font-family:Georgia,"Songti SC","STSong",SimSun,serif;font-size:clamp(38px,6.4vw,74px);line-height:1.14;font-weight:400;letter-spacing:0}
+h1 em{font-style:normal;color:var(--gold);border-bottom:2px solid rgba(245,196,81,.45);padding-bottom:4px}
 .sub{margin-top:26px;font-size:clamp(15px,1.8vw,18px);line-height:1.9;color:rgba(255,255,255,.72);max-width:520px}
 .hero-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
 .outline{border:1px solid rgba(255,255,255,.35);color:#fff;background:transparent}
@@ -105,7 +99,7 @@ footer{padding:48px 0;text-align:center;font-size:13px;color:#9a9cab}
       <a href="#about">关于我们</a>
       <a href="#works">活动</a>
       <a href="#flow">招新流程</a>
-      <a href="#join" class="btn" style="margin-left:26px">立即报名</a>
+      <a href="#join" class="btn gold" style="margin-left:26px">立即报名</a>
     </nav>
   </div>
 </header>
