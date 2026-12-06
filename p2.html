@@ -109,6 +109,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
     <div class="total">合计<b>¥<span id="sum">0</span></b></div>
   </div>
   <button class="pay" id="pay" disabled>去结算</button>
+  <div style="text-align:center;font-size:11px;color:#a89c88;margin-top:6px">演示：不会真的下单，也收不到钱</div>
 </div>
 
 <script>
@@ -198,7 +199,7 @@ document.getElementById('pay').onclick = ()=>{
   let lines = [];
   for(const k in cart) lines.push(`${DATA[k].name} ×${cart[k]}`);
   const total = document.getElementById('sum').textContent;
-  toast(`已提交订单<br><span style="font-size:12px;opacity:.75;font-weight:400">${lines.join(' / ')}<br>共 ¥${total} · 制作中约 8 分钟</span>`);
+  toast(`演示订单已生成（没有真的发出去）<br><span style="font-size:12px;opacity:.75;font-weight:400">${lines.join(' / ')}<br>共 ¥${total} · 真实使用要接后厨打印机或小程序下单接口</span>`);
   setTimeout(()=>{
     for(const k in cart) delete cart[k];
     render(); sync();

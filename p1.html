@@ -78,6 +78,10 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-1px;font-weight:900;line-heigh
 .form input:focus{border-color:var(--gold)}
 .form button{padding:15px 30px;border-radius:999px;border:0;background:var(--gold);color:#241a00;font-weight:800;font-size:14.5px;cursor:pointer;transition:.25s}
 .form button:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(245,196,81,.35)}
+.fstat{margin:18px auto 0;max-width:440px;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.55);
+  border:1px dashed rgba(255,255,255,.2);border-radius:8px;padding:10px 14px;text-align:left}
+.fnote{margin:12px auto 0;max-width:440px;font-size:11.5px;line-height:1.8;color:rgba(255,255,255,.34);text-align:left}
+.fnote code{font-family:Consolas,monospace;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:3px}
 .tip{position:relative;z-index:2;margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.4)}
 footer{padding:48px 0;text-align:center;font-size:13px;color:#9a9cab}
 
@@ -209,11 +213,15 @@ footer{padding:48px 0;text-align:center;font-size:13px;color:#9a9cab}
     <div class="join reveal">
       <h2>这周五，一起来看星星</h2>
       <p>留下手机号，我们会在活动前一天通知你集合地点。</p>
-      <form class="form" onsubmit="event.preventDefault();this.innerHTML='<div style=&quot;color:#f5c451;font-weight:800;font-size:17px&quot;>✓ 报名成功，周五见！</div>'">
-        <input type="tel" placeholder="你的手机号" required pattern="[0-9]{11}">
+      <form class="form" id="signup" novalidate>
+        <label for="tel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">手机号</label>
+        <input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel"
+               placeholder="你的手机号（11 位）" aria-label="手机号" aria-describedby="fstat">
         <button type="submit">提交报名</button>
       </form>
       <div class="tip">我们不会把你的号码用于任何其他用途</div>
+      <p id="fstat" class="fstat" role="status" aria-live="polite">本页是演示版：表单没有接后端，提交不会保存任何数据。要真收名单，见下方说明。</p>
+      <p class="fnote">给买家的说明：把下面这行里的 <code>FORM_ENDPOINT</code> 换成你的表单服务地址（Formspree / 腾讯问卷 / 飞书多维表格都行），就能真收数据，其余不用动。</p>
     </div>
   </div>
 </section>
@@ -244,6 +252,51 @@ document.querySelectorAll('.reveal').forEach((el,i)=>{
   el.style.transitionDelay = (i%4)*0.08 + 's';
   io.observe(el);
 });
+</script>
+
+<script>
+/* 报名表单：默认演示模式；填了 ENDPOINT 就真的发出去 */
+(function(){
+  var ENDPOINT = ''; /* ← 换成你的接收地址，例如 'https://formspree.io/f/xxxxxx' */
+  var form = document.getElementById('signup');
+  var stat = document.getElementById('fstat');
+  if(!form) return;
+
+  function say(msg, ok){
+    stat.textContent = msg;
+    stat.style.color = ok ? '#8fe0a8' : '';
+    stat.style.borderColor = ok ? 'rgba(143,224,168,.45)' : '';
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var tel = (document.getElementById('tel').value || '').trim();
+    if(!/^1\d{10}$/.test(tel)){
+      say('手机号要是 11 位数字，再检查一下。', false);
+      return;
+    }
+    if(!ENDPOINT){
+      say('演示模式：这条号码没有发出去，也没有保存。真实使用前要接一个表单服务。', false);
+      console.log('[demo] 未配置 ENDPOINT，提交内容为：', {tel: tel});
+      return;
+    }
+    var btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = '提交中…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({tel: tel, page: location.pathname, at: new Date().toISOString()})
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      say('报名成功，周五见。我们会在活动前一天短信通知集合地点。', true);
+      form.reset();
+    }).catch(function(){
+      say('提交失败（可能是网络或表单服务的问题）。可以直接联系负责人，别耽误报名。', false);
+    }).finally(function(){
+      btn.disabled = false; btn.textContent = '提交报名';
+    });
+  });
+})();
 </script>
 </body>
 </html>
