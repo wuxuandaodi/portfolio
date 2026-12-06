@@ -74,6 +74,10 @@ h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,36px);font-weight:400;lin
 .wcard .price{font-family:var(--serif);font-size:12.5px;color:var(--ink3);letter-spacing:.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .wcard p{margin-top:9px;font-size:12.5px;line-height:1.8;color:var(--ink2)}
 .wcard .go{margin-top:11px;font-size:11.5px;color:var(--acc);letter-spacing:.5px}
+.wcard.wide{grid-column:1 / -1;border-right:0!important;padding-left:0!important;padding-right:0!important}
+.wcard .th.wide{width:280px;height:158px}
+.wcard .th{transition:transform .35s cubic-bezier(.2,.7,.3,1),filter .4s}
+.wcard:hover .th{filter:drop-shadow(0 6px 16px rgba(27,38,32,.10))}
 .wcard.blank{background:transparent;border-bottom:1px solid var(--line2)}
 
 /* 报价表 */
@@ -129,6 +133,11 @@ footer .r{text-align:right}
   footer{flex-direction:column}
   footer .r{text-align:left}
 }
+
+/* 轻量入场：只做一次，12px 位移，不干扰阅读 */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -151,7 +160,7 @@ footer .r{text-align:right}
     <h1>把想法变成<br>能点开的<em>页面</em></h1>
     <p class="lead">作业页、社团招新、活动落地、店铺点单、课设系统。一个页面一个文件，手机上打开也正常，做完源码全给你。</p>
     <div class="btns">
-      <a href="#works" class="btn pri">看那六个作品</a>
+      <a href="#works" class="btn pri">看那七个作品</a>
       <a href="#price" class="btn sec">看报价</a>
     </div>
     <div class="facts">
@@ -167,7 +176,7 @@ footer .r{text-align:right}
   <div class="wrap">
     <div class="sec-head">
       <div class="l">
-        <div class="tagx">作品 · 六个都能点</div>
+        <div class="tagx">作品 · 七个都能点</div>
         <h2>不是效果图，是能点开的东西</h2>
         <p>每一个都在真浏览器里跑，手机上打开也不会散架。点进去随便点，点坏了算我的。</p>
       </div>
@@ -235,6 +244,15 @@ footer .r{text-align:right}
       </a>
     </div>
 
+      <a class="wcard wide" href="p7.html" target="_blank">
+        <div class="no">07</div>
+        <div class="th wide"><img src="img/7.png" alt="产品落地页"></div>
+        <div class="wc">
+          <div class="wc-head"><h3>产品落地页 · 动效版</h3><span class="price">动态 · ¥260 起</span></div>
+          <p>鼠标光斑、极光背景、旋转描边按钮、Bento 网格、3D 倾斜定价卡、滚动渐显与数字滚动——全部原生 CSS/JS，不引一个库。适合校园创业团队、小程序、社团招新官网。</p>
+          <div class="go">查看 →</div>
+        </div>
+      </a>
     <p style="margin-top:26px;font-size:12.5px;color:var(--ink3);line-height:1.9">
       没有你要的那种？<a href="#contact" style="color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(47,87,68,.35)">说说看</a>，三句话就能报价——缺什么我直说缺什么。
     </p>
@@ -376,6 +394,34 @@ footer .r{text-align:right}
       navigator.clipboard.writeText(txt).then(done, fallback);
     } else { fallback(); }
   });
+})();
+</script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 作品缩略图：跟随鼠标的轻微 3D 倾斜
+  document.querySelectorAll('.wcard').forEach(function(card){
+    var th = card.querySelector('.th');
+    if(!th) return;
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5;
+      var py = (e.clientY - r.top) / r.height - .5;
+      th.style.transform = 'perspective(700px) rotateY(' + (px*5).toFixed(2) + 'deg) rotateX(' + (-py*5).toFixed(2) + 'deg)';
+    });
+    card.addEventListener('mouseleave', function(){ th.style.transform = ''; });
+  });
+
+  // 滚动渐显
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } });
+  }, {threshold:.1});
+  document.querySelectorAll('section, .wcard, footer').forEach(function(el){
+    if(el.classList.contains('wcard')) el.classList.add('rv');
+    io.observe(el);
+  });
+  setTimeout(function(){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('on'); }); }, 1400);
 })();
 </script>
 </body>
