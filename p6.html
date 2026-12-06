@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON//07 · 霓虹之下，声音之上</title>
+<meta name="description" content="NEON//07 电子音乐节 · 2027.01.23 武汉江滩。八组艺人，一整夜的低频。">
+<style>
+:root{
+  --bg:#05060b;
+  --panel:#0a0d16;
+  --cyan:#00e5ff;
+  --magenta:#ff2d7a;
+  --yellow:#ffd400;
+  --ink:#e8f4ff;
+  --dim:#7a8ba3;
+  --line:rgba(0,229,255,.18);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  line-height:1.7;
+}
+::selection{background:var(--magenta);color:#fff}
+
+/* 全局扫描线 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);
+  mix-blend-mode:overlay;
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--line);
+  background:rgba(5,6,11,.82);backdrop-filter:blur(12px);
+}
+nav .in{max-width:1180px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--mono);font-size:15px;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 14px rgba(0,229,255,.6)}
+.logo i{font-style:normal;color:var(--magenta)}
+.navlinks{display:flex;gap:26px;font-size:13px;letter-spacing:1.5px}
+.navlinks a{color:var(--dim);text-decoration:none;transition:.2s}
+.navlinks a:hover{color:var(--cyan);text-shadow:0 0 12px rgba(0,229,255,.7)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;font-size:13px;letter-spacing:1.5px;
+  border:1px solid var(--cyan);color:var(--cyan);background:transparent;
+  text-decoration:none;cursor:pointer;transition:.22s;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+.btn:hover{background:var(--cyan);color:#03060c;box-shadow:0 0 26px rgba(0,229,255,.55)}
+.btn.solid{background:var(--magenta);border-color:var(--magenta);color:#0a0207}
+.btn.solid:hover{background:var(--cyan);border-color:var(--cyan);color:#03060c;box-shadow:0 0 30px rgba(255,45,122,.6)}
+
+/* ---------- HERO ---------- */
+header{position:relative;overflow:hidden;padding:96px 0 78px}
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0}
+.g1{width:520px;height:520px;background:radial-gradient(circle,rgba(0,229,255,.55),transparent 65%);top:-190px;left:-90px}
+.g2{width:460px;height:460px;background:radial-gradient(circle,rgba(255,45,122,.5),transparent 65%);top:-120px;right:-120px}
+.horizon{
+  position:absolute;left:0;right:0;bottom:0;height:34%;overflow:hidden;z-index:1;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 30%,#000 78%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 30%,#000 78%);
+}
+.plane{
+  position:absolute;top:0;left:-50%;width:200%;height:280%;
+  background-image:
+    repeating-linear-gradient(to right,rgba(0,229,255,.26) 0 1px,transparent 1px 46px),
+    repeating-linear-gradient(to bottom,rgba(0,229,255,.26) 0 1px,transparent 1px 46px);
+  transform-origin:50% 0;
+  transform:perspective(460px) rotateX(74deg);
+}
+.hglow{
+  position:absolute;left:0;right:0;bottom:34%;height:1px;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(0,229,255,.85) 22%,rgba(255,255,255,.95) 50%,rgba(0,229,255,.85) 78%,transparent);
+  box-shadow:0 0 26px 5px rgba(0,229,255,.18);
+}
+.hero-num{
+  position:absolute;right:26px;top:30%;z-index:0;user-select:none;pointer-events:none;
+  font-family:var(--mono);font-size:clamp(120px,17vw,230px);line-height:.8;letter-spacing:-6px;
+  color:transparent;-webkit-text-stroke:1px rgba(0,229,255,.13);
+}
+.head{position:relative;z-index:3}
+
+.kicker{
+  font-family:var(--mono);font-size:12px;letter-spacing:4px;color:var(--yellow);
+  display:flex;align-items:center;gap:12px;margin-bottom:26px;
+}
+.kicker::before{content:"";width:52px;height:1px;background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+
+h1{
+  font-size:clamp(40px,6.2vw,78px);line-height:1.14;font-weight:800;letter-spacing:3px;
+}
+h1 .l2{
+  display:block;margin-top:6px;color:transparent;
+  -webkit-text-stroke:1.1px rgba(0,229,255,.85);text-stroke:1.1px rgba(0,229,255,.85);
+  filter:drop-shadow(0 0 18px rgba(0,229,255,.35));
+}
+
+/* glitch：静帧为主，偶尔错位 */
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{
+  content:attr(data-t);position:absolute;left:0;top:0;width:100%;
+  pointer-events:none;mix-blend-mode:screen;
+}
+.glitch::before{color:#ff2d7a;clip-path:inset(0 0 50% 0);transform:translate(-2px,0);opacity:.62;animation:gl1 5.2s infinite steps(1)}
+.glitch::after{color:#00e5ff;clip-path:inset(50% 0 0 0);transform:translate(2px,0);opacity:.62;animation:gl2 4.4s infinite steps(1)}
+@keyframes gl1{
+  0%,92%,100%{transform:translate(-2px,0);opacity:.62}
+  93%{transform:translate(-7px,1px);opacity:.85}
+  96%{transform:translate(3px,-1px);opacity:.5}
+}
+@keyframes gl2{
+  0%,90%,100%{transform:translate(2px,0);opacity:.62}
+  91%{transform:translate(7px,-1px);opacity:.85}
+  95%{transform:translate(-4px,1px);opacity:.5}
+}
+
+.lede{margin-top:30px;max-width:520px;color:var(--dim);font-size:15px;line-height:2}
+.lede b{color:var(--ink);font-weight:400}
+
+.cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+
+/* 倒计时 */
+.countdown{margin-top:56px;display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cd{flex:1;padding:20px 0 18px;border-right:1px solid var(--line)}
+.cd:last-child{border-right:0}
+.cd b{display:block;font-family:var(--mono);font-size:34px;font-weight:500;color:var(--cyan);text-shadow:0 0 18px rgba(0,229,255,.45);line-height:1.1;letter-spacing:1px}
+.cd span{font-family:var(--mono);font-size:10.5px;letter-spacing:2.5px;color:var(--dim)}
+
+/* ---------- 通用节 ---------- */
+section{padding:88px 0;border-top:1px solid var(--line);position:relative}
+.sec-head{margin-bottom:44px}
+.tagline{font-family:var(--mono);font-size:11px;letter-spacing:3.5px;color:var(--magenta);margin-bottom:14px}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.5px;line-height:1.25}
+h2 em{font-style:normal;color:var(--cyan)}
+
+/* ---------- 阵容 ---------- */
+.lineup{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.act{background:var(--panel);padding:26px 22px 24px;transition:.25s;position:relative;overflow:hidden}
+.act::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:.35s}
+.act:hover{background:#0d1220}
+.act:hover::after{transform:scaleX(1);box-shadow:0 0 14px var(--cyan)}
+.act .no{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px}
+.act h3{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.5px}
+.act .st{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--magenta)}
+.act .tm{margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+/* ---------- 票档 ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tier{border:1px solid var(--line);background:var(--panel);padding:30px 26px 28px;position:relative}
+.tier.hot{border-color:var(--magenta);box-shadow:0 0 40px rgba(255,45,122,.18) inset}
+.tier .badge{position:absolute;top:-11px;left:26px;background:var(--magenta);color:#0a0207;font-family:var(--mono);font-size:10px;letter-spacing:2px;padding:3px 10px}
+.tier h3{font-size:15px;letter-spacing:2px;color:var(--dim);font-weight:400;font-family:var(--mono)}
+.tier .p{margin-top:16px;font-family:var(--mono);font-size:40px;color:var(--ink);line-height:1;letter-spacing:-1px}
+.tier .p small{font-size:14px;color:var(--dim);margin-left:4px}
+.tier ul{margin-top:20px;list-style:none;font-size:12.5px;color:var(--dim);line-height:2.1}
+.tier ul li::before{content:"+ ";color:var(--cyan)}
+.tier .btn{margin-top:24px;width:100%;justify-content:center}
+.tier.off{opacity:.45}
+.tier.off .btn{pointer-events:none;border-color:var(--dim);color:var(--dim)}
+
+/* ---------- 场地 ---------- */
+.venue{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.vlist{list-style:none;font-size:13.5px;color:var(--dim);line-height:2.4}
+.vlist b{color:var(--ink);font-weight:400;display:inline-block;min-width:88px;font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--cyan)}
+.map{
+  aspect-ratio:1/1;border:1px solid var(--line);position:relative;background:
+    repeating-linear-gradient(to right,rgba(0,229,255,.10) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(to bottom,rgba(0,229,255,.10) 0 1px,transparent 1px 34px),
+    var(--panel);
+}
+.map .pin{position:absolute;left:52%;top:46%;width:12px;height:12px;background:var(--magenta);box-shadow:0 0 22px var(--magenta);transform:rotate(45deg)}
+.map .ring{position:absolute;left:52%;top:46%;width:12px;height:12px;border:1px solid var(--magenta);transform:translate(-50%,-50%);animation:ping 2.6s infinite ease-out}
+@keyframes ping{0%{width:14px;height:14px;opacity:.9}100%{width:150px;height:150px;opacity:0}}
+.map .lbl{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--dim)}
+.map .lbl.a{left:6%;top:12%}
+.map .lbl.b{right:6%;bottom:10%}
+
+/* ---------- 尾部 CTA ---------- */
+.tail{text-align:center;padding:110px 0}
+.tail h2{font-size:clamp(30px,5vw,58px);font-weight:800;letter-spacing:-1px}
+.tail p{margin-top:18px;color:var(--dim);font-size:14px}
+.tail .cta{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:34px 0;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--dim);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:900px){
+  .lineup{grid-template-columns:repeat(2,1fr)}
+  .tiers{grid-template-columns:1fr}
+  .venue{grid-template-columns:1fr;gap:34px}
+  .map{max-width:340px}
+}
+@media(max-width:640px){
+  .navlinks{display:none}
+  header{padding:72px 0 64px}
+  .cd b{font-size:25px}
+  section{padding:64px 0}
+  footer{flex-direction:column;gap:8px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <div class="logo">NEON<i>//</i>07</div>
+    <div class="navlinks">
+      <a href="#lineup">阵容</a>
+      <a href="#ticket">票务</a>
+      <a href="#venue">场地</a>
+    </div>
+    <a class="btn solid" href="#ticket">立即抢票</a>
+  </div>
+</nav>
+
+<header>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="horizon"><div class="plane"></div></div>
+  <div class="hglow"></div>
+  <div class="hero-num" aria-hidden="true">07</div>
+  <div class="wrap head">
+    <div class="kicker">2027.01.23 · 武汉 · 江滩三号门</div>
+
+    <h1>
+      <span class="glitch" data-t="霓虹之下">霓虹之下</span>
+      <span class="l2">声音之上</span>
+    </h1>
+
+    <p class="lede">
+      八组艺人，一整夜不熄的低频。<b>两个舞台、四台雾机、一块 24 米的 LED 幕</b>——
+      从日落演到天亮，中间不留空档。
+    </p>
+
+    <div class="cta">
+      <a class="btn solid" href="#ticket">立即抢票 →</a>
+      <a class="btn" href="#lineup">查看阵容</a>
+    </div>
+
+    <div class="countdown" id="cd">
+      <div class="cd"><b id="d">--</b><span>DAYS</span></div>
+      <div class="cd"><b id="h">--</b><span>HOURS</span></div>
+      <div class="cd"><b id="m">--</b><span>MINUTES</span></div>
+      <div class="cd"><b id="s">--</b><span>SECONDS</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="lineup">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tagline">LINEUP / 07</div>
+      <h2>八个人，<em>一个夜晚</em></h2>
+    </div>
+    <div class="lineup">
+      <div class="act"><div class="no">01</div><h3>KAIJU 怪兽</h3><div class="st">TECHNO</div><div class="tm">21:30 — 22:40</div></div>
+      <div class="act"><div class="no">02</div><h3>林雾 LIN WU</h3><div class="st">AMBIENT</div><div class="tm">20:00 — 21:00</div></div>
+      <div class="act"><div class="no">03</div><h3>VOLT 电压</h3><div class="st">DRUM &amp; BASS</div><div class="tm">00:10 — 01:20</div></div>
+      <div class="act"><div class="no">04</div><h3>苏荻 SU DI</h3><div class="st">LIVE SET</div><div class="tm">22:50 — 23:50</div></div>
+      <div class="act"><div class="no">05</div><h3>NIGHTBUS</h3><div class="st">SYNTHWAVE</div><div class="tm">19:00 — 19:50</div></div>
+      <div class="act"><div class="no">06</div><h3>九号馆 NO.9</h3><div class="st">HARDCORE</div><div class="tm">01:30 — 02:40</div></div>
+      <div class="act"><div class="no">07</div><h3>MIRA</h3><div class="st">HOUSE</div><div class="tm">23:55 — 00:05</div></div>
+      <div class="act"><div class="no">08</div><h3>空场 EMPTY</h3><div class="st">CLOSING</div><div class="tm">02:50 — 04:00</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ticket">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tagline">TICKETS / 三档</div>
+      <h2>早鸟已经没了，<em>别再等</em></h2>
+    </div>
+    <div class="tiers">
+      <div class="tier off">
+        <h3>EARLY BIRD</h3>
+        <div class="p">¥128<small>已售罄</small></div>
+        <ul><li>单日通票</li><li>19:00 入场</li><li>不含露营区</li></ul>
+        <span class="btn">SOLD OUT</span>
+      </div>
+      <div class="tier hot">
+        <span class="badge">最多人选</span>
+        <h3>PRE-SALE</h3>
+        <div class="p">¥188<small>限量 800</small></div>
+        <ul><li>单日通票</li><li>17:30 提前入场</li><li>含纪念手环</li><li>可选露营区</li></ul>
+        <a class="btn solid" href="#ticket">现在买 →</a>
+      </div>
+      <div class="tier">
+        <h3>ON SITE</h3>
+        <div class="p">¥268<small>现场价</small></div>
+        <ul><li>售完即止</li><li>不保证入场</li><li>不含露营区</li></ul>
+        <span class="btn">现场购买</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="venue">
+  <div class="wrap venue">
+    <div>
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="tagline">VENUE / 场地</div>
+        <h2>江边，<em>露天</em>，不设座位</h2>
+      </div>
+      <ul class="vlist">
+        <li><b>DATE</b>2027 年 1 月 23 日（周六）</li>
+        <li><b>TIME</b>19:00 开场 · 04:00 散场</li>
+        <li><b>PLACE</b>武汉 · 江滩公园 · 三号门内场</li>
+        <li><b>ENTRY</b>凭电子票二维码 + 身份证</li>
+        <li><b>NOTE</b>禁止携带玻璃瓶、专业摄影器材</li>
+      </ul>
+    </div>
+    <div class="map" aria-label="场地示意地图">
+      <span class="lbl a">RIVER / 江面</span>
+      <span class="lbl b">GATE 03 / 三号门</span>
+      <span class="ring"></span>
+      <span class="pin"></span>
+    </div>
+  </div>
+</section>
+
+<div class="tail">
+  <div class="wrap">
+    <h2>天亮了就散场。</h2>
+    <p>票不多了。真的。</p>
+    <div class="cta">
+      <a class="btn solid" href="#ticket">抢预售票 ¥188 →</a>
+      <a class="btn" href="index.html">返回作品集</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <div>NEON//07 · 页面定制演示 · 数据虚构</div>
+    <div>HTML / CSS / JS · 无框架 · 无外链资源</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var target = new Date('2027-01-23T19:00:00+08:00').getTime();
+  var el = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var diff = target - Date.now();
+    if(diff < 0) diff = 0;
+    var sec = Math.floor(diff / 1000);
+    el.d.textContent = pad(Math.floor(sec / 86400));
+    el.h.textContent = pad(Math.floor(sec % 86400 / 3600));
+    el.m.textContent = pad(Math.floor(sec % 3600 / 60));
+    el.s.textContent = pad(sec % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
