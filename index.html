@@ -1,535 +1,338 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c4553a'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Georgia,serif' fill='%23f2ece0' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-<title>页面定制 · PAGE CRAFT</title>
-<meta name="description" content="网页定制：作业页、社团招新、活动落地、店铺点单、课设系统、产品落地页。30 元起，当天出稿，手机适配，源码全交。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>页面定制：给学生和社团做网页，三十块起</title>
+<meta name="description" content="一个人接单做网页：社团招新、活动落地、店铺点单、课程设计。一个页面一个文件，源码全给。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="页面定制 · 把想法变成能点开的页面">
-<meta property="og:description" content="三十元起，当天出稿，七个能点开的作品，源码全交。">
-<meta property="og:image" content="https://wuxuandaodi.github.io/portfolio/img/og-dark.png">
+<meta property="og:title" content="页面定制：给学生和社团做网页">
+<meta property="og:description" content="社团招新、活动落地、店铺点单、课程设计。一个页面一个文件，源码全给。">
+<meta property="og:image" content="img/w4.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232456d6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#dfdedb">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
 <style>
-:root{
-  --bg:#05060a;
-  --panel:#0a0b12;
-  --panel2:#0d0f18;
-  --line:rgba(255,255,255,.10);
-  --line2:rgba(255,255,255,.055);
-  --ink:#eef2ff;
-  --ink2:#a8b2c8;
-  --ink3:#6d778e;
-  --a1:#7c8cff;
-  --a2:#22d3ee;
-  --a3:#ff7ab6;
-  --mono:"SFMono-Regular",Consolas,Menlo,monospace;
-  --serif:Georgia,"Songti SC","STSong",SimSun,serif;
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Source Serif 4", Georgia, "Songti SC", "STSong", SimSun, serif;
+  --font-text: "Libre Franklin", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);color:var(--ink);overflow-x:hidden;
-  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.7;
-}
-::selection{background:var(--a1);color:#fff}
-.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
-a{color:inherit}
-
-/* 背景 */
-.grid-bg{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:
-    linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);
-  background-size:66px 66px;
-  mask-image:radial-gradient(ellipse 95% 55% at 50% 0%,#000 18%,transparent 74%);
-  -webkit-mask-image:radial-gradient(ellipse 95% 55% at 50% 0%,#000 18%,transparent 74%);
-}
-.spot{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(360px circle at var(--mx,50%) var(--my,10%),rgba(124,140,255,.13),transparent 70%)}
-main,nav,footer{position:relative;z-index:2}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line2);
-  background:rgba(5,6,10,.7);backdrop-filter:blur(14px)}
-nav .in{max-width:1180px;margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
-.brand i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;
-  background:linear-gradient(135deg,var(--a1),var(--a2));color:#04060d;font-family:var(--mono);font-size:12.5px;font-weight:700}
-.navlinks{display:flex;gap:26px;font-size:13.5px}
-.navlinks a{color:var(--ink3);text-decoration:none;transition:.2s}
-.navlinks a:hover{color:var(--ink)}
-
-/* 移动边框按钮 */
-.mbtn{position:relative;display:inline-flex;padding:1px;border-radius:999px;background:var(--line);
-  text-decoration:none;isolation:isolate;overflow:hidden}
-.mbtn::before{content:"";position:absolute;inset:-130%;z-index:-2;
-  background:conic-gradient(from 0deg,transparent 0deg,var(--a2) 55deg,var(--a1) 115deg,transparent 200deg,transparent 360deg);
-  animation:spin 4.5s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.mbtn span{display:block;padding:10px 20px;border-radius:999px;background:#07080f;font-size:13.5px;transition:.25s}
-.mbtn:hover span{background:#0e1122;color:#fff}
-
-/* HERO */
-header{position:relative;padding:112px 0 96px;text-align:center;overflow:hidden}
-.aur{position:absolute;inset:-16% -10% auto;height:640px;z-index:0;pointer-events:none;filter:blur(120px);opacity:.24;overflow:hidden}
-.aur i{position:absolute;border-radius:50%;mix-blend-mode:screen}
-.aur i:nth-child(1){width:440px;height:340px;background:#1e2a8f;left:8%;top:0;animation:dr 18s ease-in-out infinite alternate}
-.aur i:nth-child(2){width:400px;height:320px;background:#0e6b7a;right:8%;top:-30px;animation:dr 22s ease-in-out infinite alternate-reverse}
-.aur i:nth-child(3){width:320px;height:260px;background:#7a1f4a;left:46%;top:140px;animation:dr 26s ease-in-out infinite alternate}
-@keyframes dr{from{transform:translate3d(-30px,0,0) scale(1)}to{transform:translate3d(50px,34px,0) scale(1.12)}}
-.badge{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 7px;border-radius:999px;
-  border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;color:var(--ink2)}
-.badge b{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:999px;
-  background:rgba(34,211,238,.16);color:#8ff0ff;letter-spacing:1px}
-h1{margin:24px auto 0;max-width:880px;font-size:clamp(36px,6.2vw,74px);line-height:1.1;font-weight:700;letter-spacing:-1.5px}
-h1 .shine{background:linear-gradient(100deg,#eef2ff 0%,#eef2ff 38%,#bfe8f5 46%,#fff 52%,#eef2ff 62%,#eef2ff 100%);
-  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
-@keyframes shine{to{background-position:-260% 0}}
-.lede{margin:22px auto 0;max-width:600px;color:var(--ink2);font-size:15px;line-height:1.95}
-.hero-cta{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.ghost{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid var(--line);
-  color:var(--ink2);text-decoration:none;font-size:13.5px;transition:.2s}
-.ghost:hover{border-color:rgba(124,140,255,.5);color:#fff;background:rgba(124,140,255,.07)}
-
-.stats{margin:80px auto 0;max-width:860px;display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-.stats div{padding:20px 8px;border-right:1px solid var(--line2)}
-.stats div:last-child{border-right:0}
-.stats b{display:block;font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:-1px}
-.stats span{font-size:11.5px;color:var(--ink3);letter-spacing:1px}
-
-/* 节 */
-section{padding:92px 0;position:relative}
-.tag{font-family:var(--mono);font-size:11px;letter-spacing:3.5px;color:var(--a2);margin-bottom:14px}
-h2{font-size:clamp(24px,3.4vw,42px);font-weight:700;letter-spacing:-1.2px;line-height:1.22}
-h2 em{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin-top:14px;color:var(--ink3);font-size:14px;max-width:620px;line-height:1.9}
-
-/* 作品：2 列大卡 */
-.works{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.work{
-  position:relative;border:1px solid var(--line2);border-radius:18px;overflow:hidden;
-  background:var(--panel);text-decoration:none;display:block;transition:.32s;
-}
-.work:hover{border-color:rgba(124,140,255,.42);transform:translateY(-3px);
-  box-shadow:0 22px 60px -30px rgba(124,140,255,.55)}
-.work .shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line2);position:relative}
-.work .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
-.work:hover .shot img{transform:scale(1.04)}
-.work .no{position:absolute;left:14px;top:12px;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:2px;
-  padding:3px 8px;border-radius:6px;background:rgba(5,6,10,.62);backdrop-filter:blur(6px);color:#cbd5ff;border:1px solid var(--line)}
-.work .meta{padding:20px 22px 22px}
-.work .row1{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-.work h3{font-size:17px;font-weight:600;letter-spacing:.2px}
-.work .pr{font-family:var(--mono);font-size:12px;color:var(--a2);white-space:nowrap}
-.work p{margin-top:10px;font-size:13px;line-height:1.85;color:var(--ink3)}
-.work .go{margin-top:14px;font-size:12.5px;color:var(--ink2);letter-spacing:.5px;transition:.2s}
-.work:hover .go{color:#fff}
-.work.cta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
-  padding:34px;border-style:dashed;background:transparent}
-.work.cta h3{font-size:20px}
-.work.cta p{margin-top:12px}
-
-/* 跑马灯 */
-.marquee{margin-top:64px;overflow:hidden;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:18px 0;
-  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.mt{display:flex;gap:52px;width:max-content;animation:sc 28s linear infinite}
-.marquee:hover .mt{animation-play-state:paused}
-@keyframes sc{to{transform:translateX(-50%)}}
-.mt span{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;color:var(--ink3);white-space:nowrap}
-
-/* 报价表 */
-.pricebox{margin-top:40px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--panel)}
-table{width:100%;border-collapse:collapse}
-thead th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:2.5px;color:var(--ink3);
-  font-weight:400;padding:16px 20px;border-bottom:1px solid var(--line)}
-tbody td{padding:20px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--ink2);vertical-align:middle}
-tbody tr:last-child td{border-bottom:0}
-tbody tr{transition:.2s}
-tbody tr:hover{background:rgba(124,140,255,.05)}
-td.nm{font-size:15px;color:var(--ink);font-weight:600}
-td.am{font-family:var(--mono);font-size:17px;color:var(--ink)}
-td.am small{font-size:11px;color:var(--ink3);margin-left:3px}
-td.dl{font-family:var(--mono);font-size:12px;color:var(--a2)}
-.hotrow td{background:rgba(124,140,255,.07)}
-.hotrow td:first-child{box-shadow:inset 2px 0 0 var(--a1)}
-.pnote{margin-top:18px;font-size:12.5px;color:var(--ink3);line-height:2}
-
+/* 报价单：一行一档，发丝线收行，只用现有令牌 */
+.svc{margin-top:var(--s-6);border-top:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent)}
+.svc__row{display:grid;grid-template-columns:118px 1fr 1.6fr auto;gap:var(--s-4);align-items:center;min-width:0;
+  padding:var(--s-3) 0;border-bottom:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent)}
+.svc__thumb{width:118px;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r-sm);background:#f6f5f2;border:1px solid color-mix(in srgb,var(--p-ink) 12%,transparent)}
+.svc__thumb img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.svc__row>*{min-width:0}
+.svc__name{font-family:var(--font-display);font-size:22px;letter-spacing:var(--display-tracking)}
+.svc__note{font-size:16px;line-height:1.6;color:var(--p-muted)}
+.svc__price{font-family:var(--font-display);font-size:20px;white-space:nowrap;justify-self:end}
+/* 作品：三列截图 */
+.wgrid{margin-top:var(--s-6);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5) var(--s-5)}
+.wcard{display:block;text-decoration:none;color:inherit}
+.wcard .shot{display:block;overflow:hidden;border-radius:var(--r-md);background:var(--p-surface);aspect-ratio:16/10}
+.wcard img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
+.wcard:hover img{transform:scale(1.03)}
+.wcard h3{margin:var(--s-3) 0 0;font-family:var(--font-display);font-size:19px;font-weight:400}
+.wcard p{margin:var(--s-1) 0 0;font-size:14px;color:var(--p-muted)}
 /* 流程 */
-.flow{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2)}
-.flow div{padding:24px 22px 0 0;border-right:1px solid var(--line2)}
-.flow div:last-child{border-right:0}
-.flow .n{font-family:var(--mono);font-size:11px;color:var(--a1);letter-spacing:2px}
-.flow h4{margin-top:12px;font-size:16px;font-weight:600}
-.flow p{margin-top:8px;font-size:12.5px;color:var(--ink3);line-height:1.85}
-
+.steps{margin-top:var(--s-6);display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5)}
+.step{border-top:1px solid var(--p-ink);padding-top:var(--s-4)}
+.step h3{margin:var(--s-2) 0 var(--s-2);font-family:var(--font-display);font-size:20px;font-weight:400}
+.step p{margin:0;font-size:15px;line-height:1.7;color:var(--p-muted)}
 /* 联系 */
-.contact{margin-top:20px;border:1px solid var(--line);border-radius:20px;overflow:hidden;
-  background:linear-gradient(160deg,rgba(124,140,255,.10),transparent 55%),var(--panel);
-  display:grid;grid-template-columns:1.25fr .75fr;gap:40px;padding:44px}
-.contact h2{font-size:clamp(26px,3.2vw,38px)}
-.contact .p{margin-top:16px;color:var(--ink2);font-size:14px;line-height:1.95;max-width:420px}
-.wx{margin-top:26px;font-size:11.5px;color:var(--ink3);letter-spacing:1.5px;font-family:var(--mono)}
-.wx b{display:inline-block;margin-left:10px;font-family:var(--serif);font-size:22px;font-weight:400;color:var(--ink);letter-spacing:.5px}
-.copy{margin-left:10px;padding:4px 10px;font-size:10.5px;font-family:inherit;letter-spacing:1px;cursor:pointer;
-  background:transparent;color:var(--ink3);border:1px solid var(--line);border-radius:6px;transition:.2s;vertical-align:3px}
-.copy:hover{border-color:rgba(124,140,255,.5);color:#fff}
-.copy.done{border-color:var(--a2);color:#8ff0ff}
-.note{margin-top:12px;font-size:12px;color:var(--ink3)}
-.qr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.qr img{width:164px;height:164px;background:#fff;padding:8px;border-radius:10px}
-.qr span{font-size:11.5px;color:var(--ink3);letter-spacing:1.5px}
-
-footer{padding:34px 0 60px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:var(--ink3);border-top:1px solid var(--line2);margin-top:70px}
-
-/* 动效 */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
-.rv.on{opacity:1;transform:none}
-
-@media(max-width:980px){
-  .works{grid-template-columns:1fr}
-  .contact{grid-template-columns:1fr;padding:32px;gap:28px}
-  .flow{grid-template-columns:1fr 1fr}
-  .flow div:nth-child(2){border-right:0}
-  .stats{grid-template-columns:1fr 1fr}
-  .stats div:nth-child(2){border-right:0}
+.hero__media{overflow:hidden;border-radius:var(--r-lg);border:1px solid color-mix(in srgb,var(--p-ink) 12%,transparent);background:#f6f5f2}
+.hero__media img{object-fit:cover;object-position:left top}
+.contact__grid{margin-top:var(--s-6);display:grid;grid-template-columns:1.2fr .8fr;gap:var(--s-7);align-items:start}
+.contact__wx{margin:var(--s-5) 0 0;font-size:15px;color:var(--p-ink)}
+.contact__wx b{font-family:var(--font-display);font-size:26px;font-weight:400;margin-left:var(--s-2)}
+.contact__qr img{width:200px;height:200px;display:block;border-radius:var(--r-sm);background:#fff;padding:8px}
+@media (max-width:1023px){
+  .wgrid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:var(--s-4)}
 }
-@media(max-width:640px){
-  .navlinks{display:none}
-  header{padding:76px 0 64px}
-  .stats b{font-size:24px}
-  section{padding:64px 0}
-  thead th:nth-child(3),tbody td.dl{display:none}
-  .contact{padding:26px}
-}
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
+@media (max-width:639px){
+  .svc__row{grid-template-columns:64px 1fr auto;row-gap:var(--s-1)}
+  .svc__thumb{width:64px}
+  .svc__note{grid-column:1/-1;font-size:15px}
+  .wgrid{grid-template-columns:1fr;gap:var(--s-4)}
+  .steps{grid-template-columns:1fr}
+  .contact__grid{grid-template-columns:1fr;gap:var(--s-5)}
 }
 </style>
-
-<style>
-/* ===== 2026-12 去模板化覆盖层：暖墨底 + 赭红 + 衬线，删装饰 ===== */
-:root{
-  --bg:#100e0b; --panel:#17140f; --panel2:#1c1813;
-  --line:rgba(242,236,224,.14); --line2:rgba(242,236,224,.08);
-  --ink:#f2ece0; --ink2:#b3a894; --ink3:#847a6b;
-  --a1:#c4553a; --a2:#8a9b84; --a3:#c4553a;
-}
-body{background:var(--bg);color:var(--ink)}
-::selection{background:var(--a1);color:#fff}
-.grid-bg,.spot,.aur,.marquee{display:none!important}
-nav{background:rgba(16,14,11,.86);border-bottom:1px solid var(--line2)}
-.brand i{background:var(--a1);color:#100e0b;border-radius:2px}
-.mbtn{padding:0;border:1px solid var(--line);border-radius:2px;background:transparent;overflow:visible}
-.mbtn::before{display:none}
-.mbtn span{padding:9px 18px;border-radius:0;background:transparent;font-size:13px;letter-spacing:.3px}
-.mbtn:hover span{background:var(--a1);color:#100e0b}
-.mbtn:hover{border-color:var(--a1)}
-.ghost{border-radius:2px}
-.ghost:hover{border-color:var(--line);background:rgba(242,236,224,.05);color:var(--ink)}
-h1{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1.2;
-  font-size:clamp(32px,5.4vw,62px);max-width:820px}
-h1 em{font-style:normal;color:var(--a1);border-bottom:3px solid var(--a1);padding-bottom:2px}
-.lede{font-size:15.5px;line-height:2.05;color:var(--ink2);max-width:640px}
-.lede em{font-style:normal;color:var(--ink);border-bottom:1px solid var(--a1)}
-.tag{color:var(--a1);letter-spacing:2.2px;font-size:10.5px}
-h2{letter-spacing:0;font-weight:400;font-family:var(--serif);line-height:1.35}
-h2 em{background:none;-webkit-text-fill-color:currentColor;color:var(--a1)}
-.work{border-radius:3px;border-color:var(--line2)}
-.work:hover{border-color:rgba(196,85,58,.55);transform:none;box-shadow:none}
-.work:hover .shot img{transform:scale(1.015)}
-.work .shot{border-bottom-color:var(--line2)}
-.work .pr{color:var(--a2)}
-.work .no{background:rgba(16,14,11,.82);border-radius:2px}
-.honest{margin:64px auto 0;max-width:860px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;
-  border-top:1px solid var(--line2);text-align:left}
-.honest>div{padding:18px 22px 4px;border-right:1px solid var(--line2)}
-.honest>div:last-child{border-right:0}
-.honest b{display:block;font-family:var(--serif);font-size:18px;font-weight:400;color:var(--ink);letter-spacing:.5px}
-.honest span{display:block;margin-top:6px;font-size:12.5px;color:var(--ink3);line-height:1.8}
-.pricebox{border-radius:3px}
-table th{color:var(--ink3)}
-tr.hotrow td{background:rgba(196,85,58,.07)}
-tr.hotrow td:first-child{box-shadow:inset 2px 0 0 var(--a1)}
-.notinc{margin-top:22px;border-top:1px solid var(--line2);padding-top:18px}
-.notinc h5{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px;letter-spacing:.3px}
-.notinc dl{display:grid;grid-template-columns:120px 1fr;gap:8px 18px;font-size:12.5px;color:var(--ink3)}
-.notinc dt{color:var(--ink2)}
-.flow>div{border-right-color:var(--line2)}
-footer{color:var(--ink3)}
-header{text-align:left;padding:84px 0 68px}
-header .wrap{max-width:1180px}
-h1{margin:14px 0 0;max-width:780px}
-.lede{margin:26px 0 0;max-width:660px}
-.hero-cta{justify-content:flex-start;margin-top:32px}
-.honest{margin:64px 0 0;max-width:none}
-.eyebrow{font-family:var(--serif);font-size:12.5px;letter-spacing:2.4px;color:var(--a2);
-  text-transform:none;margin-bottom:6px}
-.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--a2);
-  vertical-align:middle;margin-right:10px}
-
-.contact{margin-top:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  border-radius:0;background:transparent;padding:48px 0;gap:48px;grid-template-columns:1.3fr .7fr}
-.contact .p{max-width:440px;font-size:14.5px;line-height:2.05}
-.wx{font-family:inherit;font-size:12px;letter-spacing:.5px}
-.wx b{font-size:24px}
-.contact .qr img{border-radius:2px}
-footer{border-top:0;padding:34px 0 40px}
-#contact{padding-bottom:8px}
-@media(max-width:760px){.honest{grid-template-columns:1fr;border-top:0}
-  .honest>div{border-right:0;border-top:1px solid var(--line2);padding:16px 0 2px}
-  .notinc dl{grid-template-columns:1fr}
-  header{padding:56px 0 44px}}
-</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<nav>
-  <div class="in">
-    <div class="brand"><i>P</i>页面定制</div>
-    <div class="navlinks">
-      <a href="#works">作品</a>
-      <a href="#price">报价</a>
-      <a href="#flow">流程</a>
-    </div>
-    <a class="mbtn" href="#contact"><span>找我做页</span></a>
-  </div>
-</nav>
+<!-- type: service
+     deal: hero split, nav nav--centre, close close-type (dealt close-photo: no second photograph exists, none invented), footer footer-dark, rhythm space, buttons block, mark ring
+     moments: word-highlight (statement, #why)
+     palette stone-blueprint (warm stone ground, blue accent) — 纸与石头的底色，蓝色只做按钮和焦点 -->
 
-<main>
-<header>
-  <div class="wrap">
-    <div class="eyebrow">2026 年 12 月 · 手上还有两个位置</div>
-    <h1>我帮人做网页<br><em>三十块起</em></h1>
-    <p class="lede">小到一张社团报名页，大到带增删改查的课设系统。一个页面就是一个文件，<br>
-      双击能打开，手机上也不变形。改字换图你自己来，源码全给你，不锁你。</p>
-    <div class="hero-cta">
-      <a class="mbtn" href="#works"><span>看七个例子</span></a>
-      <a class="ghost" href="#price">先看价</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>页面定制</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="#work">作品</a></div>
+      <div class="nav__item"><a class="nav__link" href="#services">报价</a></div>
+      <div class="nav__item"><a class="nav__link" href="#steps">流程</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">问题</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contact">微信问我</a>
     </div>
-
-    <div class="honest">
-      <div><b>最慢三天</b><span>急着要当天也能给，但我更希望你提前一天说</span></div>
-      <div><b>看不中不收钱</b><span>定金原路退你，不用你说难听话</span></div>
-      <div><b>源码全给</b><span>连同部署好的地址一起发你，之后自己也能改</span></div>
-    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet"><span class="sr-only">打开菜单</span></button>
   </div>
 </header>
 
-<section id="works">
-  <div class="wrap">
-    <div class="rv">
-      <div class="tag">作品 · 七个都有线上地址</div>
-      <h2>点开就能用，<em>不是效果图</em></h2>
-      <p class="sub">每个都放了真地址，手机点也不散架。有两个是演示稿——表单和付款都不能真用，我在每个下面写清楚了。</p>
-    </div>
+<main id="top">
 
-    <div class="works">
-      <a class="work rv" href="p1.html" target="_blank">
-        <div class="shot"><span class="no">01</span><img src="img/1.png" alt="社团招新页"></div>
-        <div class="meta">
-          <div class="row1"><h3>社团招新宣传页</h3><span class="pr">静态 · ¥80 起</span></div>
-          <p>社团纳新用的。表单现在是演示，提交不会存下来；真要收名单，接个表单服务，十分钟的事。</p>
-          <div class="go">查看 →</div>
-        </div>
-      </a>
-
-      <a class="work rv" href="p2.html" target="_blank">
-        <div class="shot"><span class="no">02</span><img src="img/2.png" alt="奶茶店点单页"></div>
-        <div class="meta">
-          <div class="row1"><h3>奶茶店移动端点单</h3><span class="pr">动态 · ¥160 起</span></div>
-          <p>奶茶店点单。加购和算价是真的，结算按钮是假的，收不到钱。</p>
-          <div class="go">查看 →</div>
-        </div>
-      </a>
-
-      <a class="work rv" href="p3.html" target="_blank">
-        <div class="shot"><span class="no">03</span><img src="img/3.png" alt="生日祝福互动页"></div>
-        <div class="meta">
-          <div class="row1"><h3>生日 / 纪念日互动页</h3><span class="pr">动态 · ¥120 起</span></div>
-          <p>生日和纪念日。改名字改日期就行，不用碰代码。</p>
-          <div class="go">查看 →</div>
-        </div>
-      </a>
-
-      <a class="work rv" href="p4.html" target="_blank">
-        <div class="shot"><span class="no">04</span><img src="img/4.png" alt="学生信息管理系统"></div>
-        <div class="meta">
-          <div class="row1"><h3>学生信息管理系统</h3><span class="pr">课设 · ¥200 起</span></div>
-          <p>课设管理系统。数据存在你自己电脑的浏览器里，换台机器就没了；多人共用得配数据库。</p>
-          <div class="go">查看 →</div>
-        </div>
-      </a>
-
-      <a class="work rv" href="p5.html" target="_blank">
-        <div class="shot"><span class="no">05</span><img src="img/5.png" alt="个人简历主页"></div>
-        <div class="meta">
-          <div class="row1"><h3>个人简历主页</h3><span class="pr">静态 · ¥100 起</span></div>
-          <p>填完直接打印，A4 不会错页。找工作、竞选、评优都能交。</p>
-          <div class="go">查看 →</div>
-        </div>
-      </a>
-
-      <a class="work rv" href="p6.html" target="_blank">
-        <div class="shot"><span class="no">06</span><img src="img/6.png" alt="霓虹电音节落地页"></div>
-        <div class="meta">
-          <div class="row1"><h3>霓虹电音节落地页</h3><span class="pr">动态 · ¥160 起</span></div>
-          <p>演出和开业的活动页，带倒计时。低端手机会有点卡，别指望它像个 App。</p>
-          <div class="go">查看 →</div>
-        </div>
-      </a>
-
-      <a class="work rv" href="p7.html" target="_blank">
-        <div class="shot"><span class="no">07</span><img src="img/7.png" alt="产品落地页"></div>
-        <div class="meta">
-          <div class="row1"><h3>产品落地页 · 动效版</h3><span class="pr">动态 · ¥260 起</span></div>
-          <p>产品官网的样式。动画多，适合发给客户看；塞一堆图会卡，我知道。</p>
-          <div class="go">查看 →</div>
-        </div>
-      </a>
-
-      <a class="work cta rv" href="#contact">
-        <h3>你的那种</h3>
-        <p>上面没有你要的？说个大概——要做什么、几页、什么时候要。<br>做不了我直接说做不了，不绕。</p>
-        <div class="go">说说看 →</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-
-
-<section id="price">
-  <div class="wrap">
-    <div class="rv">
-      <div class="tag">报价 · 连同不能做的</div>
-      <h2>价格在这儿，<em>不能做的也在这儿</em></h2>
-      <p class="sub">每一档都含源码、手机适配、一个能发出去的线上地址。加急 24 小时内交付 +50%。</p>
-    </div>
-
-    <div class="pricebox rv">
-      <table>
-        <thead><tr><th style="width:26%">档位</th><th style="width:14%">价格</th><th style="width:14%">交付</th><th>含什么</th></tr></thead>
-        <tbody>
-          <tr><td class="nm">简版单页</td><td class="am">¥30 <small>起</small></td><td class="dl">当天</td><td>固定版式，改文字 / 换图 / 换配色。手机能看，不追求精致；含 1 次改稿</td></tr>
-          <tr class="hotrow"><td class="nm">标准单页 · 静态</td><td class="am">¥80 <small>起</small></td><td class="dl">1–2 天</td><td>按你的需求从零写，不套模板；响应式适配；完整源码；含 2 次改稿</td></tr>
-          <tr><td class="nm">动态交互页</td><td class="am">¥160 <small>起</small></td><td class="dl">2–3 天</td><td>JS 交互逻辑、表单校验、数据渲染、动效过渡；赠一个能发给别人看的线上链接</td></tr>
-          <tr><td class="nm">课程设计 / 作业</td><td class="am">¥200 <small>起</small></td><td class="dl">按复杂度</td><td>CRUD / 管理系统 / 数据可视化；附代码注释和说明文档；能给你讲清楚实现思路</td></tr>
-          <tr><td class="nm">整套站点</td><td class="am">¥400 <small>起</small></td><td class="dl">3–5 天</td><td>3–6 个页面，统一视觉、导航、部署上线。域名解析也可以一起弄</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="pnote">先付一半定金开工，做完看到预览满意再给另一半。钱少的可以做完再付。<br>改稿超过两次，每次加 20%——先说清楚，免得后面不愉快。</p>
-
-    <div class="notinc">
-      <h5>不含这三样（最容易吵起来的都在这）</h5>
-      <dl>
-        <dt>域名和服务器</dt><dd>一年一百来块，你自己买；我帮你把解析和部署配好，不赚这个钱</dd>
-        <dt>文案和图片</dt><dd>你给，或者你把内容发我、我按你的话排版。我不替你编故事</dd>
-        <dt>上线后长期维护</dt><dd>交割后三个月内改文字免费；之后改版按次算，一次 30 起</dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section id="flow">
-  <div class="wrap">
-    <div class="rv">
-      <div class="tag">流程 · 四步，别跳</div>
-      <h2>怎么个流程，<em>说清楚</em></h2>
-    </div>
-    <div class="flow rv">
-      <div><div class="n">01</div><h4>说需求</h4><p>发个参考链接，说几页、什么时候要。十分钟给你报价，不用你写需求文档。</p></div>
-      <div><div class="n">02</div><h4>付定金</h4><p>微信转账一半。我拉个只有我们俩的群，进度都在群里说。</p></div>
-      <div><div class="n">03</div><h4>看预览</h4><p>先发截图，不满意就改。改到你点头，我再做下一步，不白干。</p></div>
-      <div><div class="n">04</div><h4>收源码</h4><p>尾款结完，源码和部署好的地址一起发你。之后你自己也能改。</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" style="padding-top:20px">
-  <div class="wrap">
-    <div class="contact rv">
-      <div>
-        <div class="tag" style="margin-bottom:10px">找我</div>
-        <h2>要做什么，<em>直接说</em></h2>
-        <p class="p">加上之后第一句说清楚：做什么页、几页、什么时候要。我当天回。<br>看不中不收钱，这句长期有效。</p>
-        <div class="wx">微信<b>The_tianyi</b><button class="copy" id="copybtn" type="button">复制</button></div>
-        <div class="note">加好友请备注「页面」，看到就通过。</div>
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>三十块起 · 12 月还有两个位置</p>
+        <h1 id="hero-h">帮学生和社团<br>做网页</h1>
+        <p class="hero__lead">一个页面一个文件，双击能打开，手机上也不变形。做完源码全给你，改字换图你自己来。</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#work">看七个作品</a><a class="btn btn--secondary" href="#contact">问价</a></div>
       </div>
-      <div class="qr">
-        <img src="img/qrcode.png" alt="微信二维码">
-        <span>扫码加微信</span>
+      <div class="hero__media span-6 start-7">
+        <img src="img/w4.png" alt="学生信息管理系统的表格页面：统计卡片在上，下面是十五行学生数据" style="--ly-pos: 50% 40%" fetchpriority="high">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">刚做完</span><span>课设 ¥200</span></div>
+          <div class="ly-float__title">十五行数据，能增删改查，也能导出表格</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="services" style="--h:1" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">五档，价格写在这儿</h2>
+        <p>每一档都含源码、手机适配和一个能发出去的线上地址。加急二十四小时交付加五成。</p>
+      </div>
+      <div class="svc">
+        <div class="svc__row">
+          <div class="svc__thumb"><img src="img/w5.png" alt="简历页的缩略图" loading="lazy"></div>
+          <div class="svc__name">简版单页</div>
+          <div class="svc__note">固定版式，改字、换图、换配色。手机能看，不追求精致；含一次改稿。</div>
+          <div class="svc__price">¥30 起</div>
+        </div>
+        <div class="svc__row">
+          <div class="svc__thumb"><img src="img/w1.png" alt="社团招新页的缩略图" loading="lazy"></div>
+          <div class="svc__name">标准单页</div>
+          <div class="svc__note">按你的内容从零排，不套模板；响应式适配，完整源码；含两次改稿。</div>
+          <div class="svc__price">¥80 起</div>
+        </div>
+        <div class="svc__row">
+          <div class="svc__thumb"><img src="img/w6.png" alt="电音节页的缩略图" loading="lazy"></div>
+          <div class="svc__name">动态交互页</div>
+          <div class="svc__note">表单校验、筛选排序、动画过渡；赠一个能发给别人看的线上链接。</div>
+          <div class="svc__price">¥160 起</div>
+        </div>
+        <div class="svc__row">
+          <div class="svc__thumb"><img src="img/w4.png" alt="学生管理系统的缩略图" loading="lazy"></div>
+          <div class="svc__name">课程设计</div>
+          <div class="svc__note">带增删改查的管理系统，附代码注释和说明文档；给你讲清实现思路，答辩能讲。</div>
+          <div class="svc__price">¥200 起</div>
+        </div>
+        <div class="svc__row">
+          <div class="svc__thumb"><img src="img/w7.png" alt="产品官网的缩略图" loading="lazy"></div>
+          <div class="svc__name">整套站点</div>
+          <div class="svc__note">三到六个页面，统一导航、部署上线；域名解析也可以一起弄。</div>
+          <div class="svc__price">¥400 起</div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;width:100%">
-    <div>页面定制 · 手写 HTML / CSS / JavaScript<br>武汉 · 2026 · 一个人做，没有工作室<br><a href="single.html" style="color:var(--a2);text-decoration:none;border-bottom:1px solid rgba(138,155,132,.45)">下载单文件版（离线也能打开）</a></div>
-    <div style="text-align:right">作品均为演示，数据是编的<br>© 2026</div>
-  </div>
-</footer>
+  <section class="section" id="work" style="--h:2" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h">七个都在线上，点开能操作</h2>
+        <p>不是效果图。每个下面写了它哪里是演的，别当成品验收。</p>
+      </div>
+      <div class="wgrid">
+        <a class="wcard" href="https://wuxuandaodi.github.io/portfolio/p1.html" target="_blank" rel="noopener">
+          <span class="shot"><img src="img/w1.png" alt="社团招新宣传页：深色星空背景，标题是「把抬头看星星变成一件正经事」" loading="lazy"></span>
+          <h3>社团招新宣传页</h3>
+          <p>表单现在是演示，提交不会存下来</p>
+        </a>
+        <a class="wcard" href="https://wuxuandaodi.github.io/portfolio/p2.html" target="_blank" rel="noopener">
+          <span class="shot"><img src="img/w2.png" alt="奶茶店点单页：手机宽度的菜单列表，每项有价格和加号" loading="lazy"></span>
+          <h3>奶茶店移动端点单</h3>
+          <p>结算按钮是假的，收不到钱</p>
+        </a>
+        <a class="wcard" href="https://wuxuandaodi.github.io/portfolio/p3.html" target="_blank" rel="noopener">
+          <span class="shot"><img src="img/w3.png" alt="生日互动页：深紫色星空，中间一段祝福文字和一个按钮" loading="lazy"></span>
+          <h3>生日与纪念日互动页</h3>
+          <p>点开先看到「点一下」，是为了让人动手</p>
+        </a>
+        <a class="wcard" href="https://wuxuandaodi.github.io/portfolio/p4.html" target="_blank" rel="noopener">
+          <span class="shot"><img src="img/w4.png" alt="学生信息管理系统：左侧导航，顶部四张统计卡，下方是学生表格" loading="lazy"></span>
+          <h3>学生信息管理系统</h3>
+          <p>数据只在你自己的浏览器里，换台机器就没了</p>
+        </a>
+        <a class="wcard" href="https://wuxuandaodi.github.io/portfolio/p5.html" target="_blank" rel="noopener">
+          <span class="shot"><img src="img/w5.png" alt="个人简历页：两栏排版，左边教育背景和项目，右边技能条" loading="lazy"></span>
+          <h3>个人简历主页</h3>
+          <p>印出来是三页 A4，一页装不下</p>
+        </a>
+        <a class="wcard" href="https://wuxuandaodi.github.io/portfolio/p6.html" target="_blank" rel="noopener">
+          <span class="shot"><img src="img/w6.png" alt="霓虹电音节页：黑底青色标题，下方是倒计时" loading="lazy"></span>
+          <h3>霓虹电音节落地页</h3>
+          <p>低端手机会有点卡，别指望它像个 App</p>
+        </a>
+      </div>
+      <p style="margin-top:var(--s-5);font-size:15px;color:var(--p-muted)">
+        第七个是产品官网动效版，<a class="link" href="https://wuxuandaodi.github.io/portfolio/p7.html" target="_blank" rel="noopener">在这儿打开</a>；它动画多，塞一堆图会卡。
+      </p>
+    </div>
+  </section>
+
+  <section class="section statement" id="why" data-moment="word-highlight" aria-label="我不接什么">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-7">
+          <p class="t-label">不接什么</p>
+          <p class="mo-wh__text">我做不了的会当场说：要接微信支付、要发短信验证码、要对接学校教务系统，这三样我都不接，硬接只会让你返工。</p>
+        </div>
+        <div class="span-4 start-9">
+          <div class="svc" style="margin-top:0">
+            <div class="svc__row" style="grid-template-columns:1fr auto">
+              <div class="svc__name" style="font-size:19px">接支付</div>
+              <div class="svc__price" style="font-size:16px">不接</div>
+            </div>
+            <div class="svc__row" style="grid-template-columns:1fr auto">
+              <div class="svc__name" style="font-size:19px">短信验证码</div>
+              <div class="svc__price" style="font-size:16px">不接</div>
+            </div>
+            <div class="svc__row" style="grid-template-columns:1fr auto">
+              <div class="svc__name" style="font-size:19px">对接教务系统</div>
+              <div class="svc__price" style="font-size:16px">不接</div>
+            </div>
+          </div>
+          <p class="t-small muted" style="margin-top:var(--s-4)">这三样都要公司资质和长期维护，一个人做不了，接了也是拖你时间。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps" style="--h:1" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="steps-h">四步，从说到拿到</h2>
+        <p>最快当天给，但更希望你提前一天说。改稿超过两次，每次加两成。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><p class="t-label">01</p><h3>说需求</h3><p>发个参考链接或者截图，说清用途、要几页、什么时候要。十分钟给你报价。</p></div>
+        <div class="step"><p class="t-label">02</p><h3>付定金</h3><p>先付一半开工，做完看到满意再给另一半。几十块的单可以做完再付。</p></div>
+        <div class="step"><p class="t-label">03</p><h3>看预览</h3><p>先发截图或录屏给你确认，不满意就改。含两次免费调整，改完再上线。</p></div>
+        <div class="step"><p class="t-label">04</p><h3>收源码</h3><p>完整文件加线上链接一起发你，源码归你。以后要改字换图，你自己就能弄。</p></div>
+      </div>
+      <div class="svc" style="margin-top:var(--s-7);grid-column:1/-1">
+        <div class="svc__row" style="grid-template-columns:88px 1fr auto;border-bottom:0">
+          <div class="svc__thumb"><img src="img/w3.png" alt="生日互动页的缩略图" loading="lazy"></div>
+          <div class="svc__note">第三步的预览就是长这样的一张图加一个链接，你在手机上看，不满意就说，改完再上线。</div>
+          <div class="svc__price" style="font-size:16px">含两次改稿</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="--h:1" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-h">常被问到的五个</h2>
+        <p>答案都写实了，不好听的那几条也没藏。</p>
+      </div>
+      <div class="grid" style="margin-top:var(--s-5);align-items:start">
+      <div class="span-7">
+      <div class="faq">
+        <details><summary>三十块能做出什么？</summary><p class="t-body">一套固定版式的单页：我这边有五套现成排版，选一套，换成你的字和图，调好手机适配。版式不改，改版式就是八十起。</p></details>
+        <details><summary>能不能便宜点？</summary><p class="t-body">价格不太能动，但可以减内容：先做首页和报名页两页，剩下的以后再加，钱分两次给。</p></details>
+        <details><summary>源码真的全给吗？</summary><p class="t-body">给。HTML、CSS、JS 都是手写的，一个文件能直接打开，不打包不加密，不锁域名，也不要求你续费。</p></details>
+        <details><summary>多久能拿到？</summary><p class="t-body">单页一般当天到两天，带后台逻辑的三到五天。加急二十四小时交付，加五成；考试周我不接加急。</p></details>
+        <details><summary>做完了我自己能改吗？</summary><p class="t-body">文字和图片能改，代码里每一块都有注释标了在哪。要加新功能得再来找我，那是另一单。</p></details>
+      </div>
+      </div>
+      <div class="span-4 start-9">
+        <div class="card" style="padding:var(--s-5)">
+          <p class="t-label">还没想好</p>
+          <p class="t-body" style="margin-top:var(--s-2)">把参考链接或者截图发我，我看完告诉你多少钱、要几天。不用先写需求文档。</p>
+          <img src="img/qr.png" alt="微信二维码，扫码加好友" loading="lazy" style="width:168px;height:168px;display:block;margin-top:var(--s-4);border-radius:var(--r-sm);background:#fff;padding:6px">
+          <p class="t-small muted" style="margin-top:var(--s-3)">微信 The_tianyi，备注「页面」</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<script>
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">要做什么，直接说</h2>
+        <p>加上之后第一句说清楚：做什么页、几页、什么时候要。我当天回。看不中不收钱。</p>
+      </div>
+      <div class="contact__grid">
+        <div>
+          <p class="contact__wx">微信<b>The_tianyi</b></p>
+          <p class="t-small muted" style="margin-top:var(--s-2)">加好友请备注「页面」，看到就通过。人在武汉，白天上课，晚上回消息。</p>
+          <div class="btn-row" style="margin-top:var(--s-5)">
+            <a class="btn btn--primary" href="https://wuxuandaodi.github.io/portfolio/" target="_blank" rel="noopener">看线上的成品</a>
+          </div>
+        </div>
+        <div class="contact__qr">
+          <img src="img/qr.png" alt="微信二维码，扫码加好友" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>页面定制</a>
+          <p class="footer__lede">一个人接单做网页。社团招新、活动落地、店铺点单、课程设计。</p>
+        </div>
+        <div class="span-2 footer__col"><h3>看</h3><ul><li><a href="#work">作品</a></li><li><a href="#services">报价</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>问</h3><ul><li><a href="#faq">常见问题</a></li><li><a href="#steps">流程</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>找</h3><ul><li><a href="#contact">微信</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 页面定制 &nbsp; <a href="privacy.html">隐私</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
 
-
-  // 跑马灯无缝
-  var mt = document.getElementById('mt');
-  if(mt) mt.innerHTML += mt.innerHTML;
-
-  // 滚动渐显
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } });
-  }, {threshold:.08});
-  document.querySelectorAll('.rv').forEach(function(el,i){
-    el.style.transitionDelay = (i % 4) * 55 + 'ms';
-    io.observe(el);
-  });
-  setTimeout(function(){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('on'); }); }, 1400);
-
-  // 数字滚动
-  function tick(el){
-    var to = parseFloat(el.dataset.to) || 0, t0 = performance.now(), dur = 1100;
-    if(reduce){ el.textContent = to; return; }
-    (function step(t){
-      var p = Math.min((t - t0) / dur, 1);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-      if(p < 1) requestAnimationFrame(step);
-    })(performance.now());
-  }
-  var io2 = new IntersectionObserver(function(es){
-    es.forEach(function(en){ if(en.isIntersecting){ tick(en.target); io2.unobserve(en.target); } });
-  }, {threshold:.5});
-  document.querySelectorAll('.stats b').forEach(function(b){ io2.observe(b); });
-
-  // 复制微信号
-  var b = document.getElementById('copybtn');
-  if(b){
-    var done = function(){ b.textContent = '已复制'; b.classList.add('done');
-      setTimeout(function(){ b.textContent = '复制'; b.classList.remove('done'); }, 1600); };
-    var fb = function(){
-      var ta = document.createElement('textarea');
-      ta.value = 'The_tianyi'; ta.style.cssText = 'position:fixed;top:-999px;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); done(); }catch(e){ b.textContent = '请手选'; }
-      document.body.removeChild(ta);
-    };
-    b.addEventListener('click', function(){
-      if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText('The_tianyi').then(done, fb);
-      else fb();
-    });
-  }
-})();
-</script>
+<script src="assets/system.js"></script>
+<script src="assets/motion/motion.js"></script>
+<script src="assets/layout/layout.js"></script>
 </body>
 </html>
