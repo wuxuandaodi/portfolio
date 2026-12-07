@@ -1,237 +1,210 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-type="place" data-radius="soft" data-buttons="block" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="网页定制：作业页、社团招新、活动落地、店铺点单、课设系统。30 元起，当天出稿，手机适配，源码全交。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>给你留了一封信 · 生日与纪念日互动页</title>
+<meta name="description" content="把想说的话做成一页，对方打开链接就能一封一封拆开。生日、周年、毕业、表白都合适。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="前端页面定制 · 作品集">
-<meta property="og:description" content="5 个能直接点开的作品，不是截图。30 元起，当天出稿，手机端适配。">
-<meta property="og:image" content="https://wuxuandaodi.github.io/portfolio/img/og-cover.png">
-<meta property="og:url" content="https://wuxuandaodi.github.io/portfolio/">
-<meta name="twitter:card" content="summary_large_image">
-<title>给最重要的人</title>
+<meta property="og:title" content="给你留了一封信">
+<meta property="og:description" content="生日、周年、毕业，把话做成能点开的页面。">
+<meta property="og:image" content="img/w3.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0736f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#160f14">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/pages.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  min-height:100vh;overflow:hidden;background:#10061a;
-  display:flex;align-items:center;justify-content:center;
+:root{
+  --p-bg:#160f14; --p-surface:#1e151b; --p-ink:#f4e9ea; --p-muted:#a9979c;
+  --p-accent:#e0736f; --p-accent-ink:#1a0e12; --p-action:#e0736f; --p-action-ink:#1a0e12;
+  --p-inv-bg:#0e090d; --p-inv-surface:#1a1217; --p-inv-ink:#f4e9ea; --p-inv-muted:#9c8a90;
+  --p-inv-accent:#e0736f; --p-inv-accent-ink:#1a0e12; --p-inv-action:#e0736f; --p-inv-action-ink:#1a0e12;
+  --font-display:"Source Serif 4",Georgia,"Songti SC","STSong",SimSun,serif;
+  --font-text:"Libre Franklin",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  --display-weight:400
 }
-canvas{position:fixed;inset:0;z-index:1}
-
-/* 光晕背景 */
-.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;animation:float 14s infinite ease-in-out}
-.g1{width:520px;height:520px;background:#ff4d8d;top:-160px;left:-120px}
-.g2{width:480px;height:480px;background:#7b3cff;bottom:-180px;right:-140px;animation-delay:-7s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,40px) scale(1.14)}}
-
-.stage{position:relative;z-index:3;text-align:center;padding:0 30px;max-width:620px}
-
-/* 礼盒 */
-.box{
-  width:118px;height:118px;margin:0 auto 44px;position:relative;cursor:pointer;
-  transition:.8s cubic-bezier(.34,1.56,.64,1);animation:bob 3.2s infinite ease-in-out;
-}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
-.box .b{
-  position:absolute;inset:0;border-radius:26px;
-  background:linear-gradient(150deg,#ff5f96,#c41e63);
-  box-shadow:0 18px 50px rgba(255,60,130,.45),inset 0 -8px 0 rgba(0,0,0,.16);
-}
-.box .b::before,.box .b::after{content:"";position:absolute;background:rgba(255,255,255,.9)}
-.box .b::before{left:50%;top:0;bottom:0;width:13px;margin-left:-6.5px;border-radius:3px}
-.box .b::after{top:50%;left:0;right:0;height:13px;margin-top:-6.5px;border-radius:3px}
-.box .heart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;z-index:3}
-.box.open{transform:scale(0) rotate(120deg);opacity:0}
-
-/* 文字 */
-h1{
-  font-size:clamp(30px,7.4vw,52px);font-weight:900;letter-spacing:-1px;
-  background:linear-gradient(100deg,#fff 10%,#ffb3d1 50%,#fff 90%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  line-height:1.28;min-height:1.3em;
-}
-h1 .cur{color:#ffb3d1;animation:blink .9s infinite}
-@keyframes blink{50%{opacity:0}}
-.sub{
-  margin-top:26px;font-size:clamp(13.5px,3.4vw,16px);line-height:2.1;
-  color:rgba(255,255,255,.62);opacity:0;transform:translateY(16px);
-  transition:1s ease .3s;white-space:pre-line;
-}
-.sub.on{opacity:1;transform:none}
-.sign{
-  margin-top:34px;font-size:12.5px;letter-spacing:4px;color:rgba(255,255,255,.34);
-  opacity:0;transition:1s ease .9s;
-}
-.sign.on{opacity:1}
-.btn{
-  margin-top:40px;padding:15px 40px;border-radius:999px;border:0;cursor:pointer;
-  background:linear-gradient(120deg,#ff5f96,#c41e63);color:#fff;
-  font-size:15px;font-weight:800;letter-spacing:1px;font-family:inherit;
-  box-shadow:0 14px 38px rgba(255,60,130,.4);opacity:0;transform:translateY(16px);
-  transition:.9s ease 1.3s;
-}
-.btn.on{opacity:1;transform:none}
-.btn:active{transform:scale(.96)}
-.btn:not(.on){pointer-events:none}
-
-/* 漂浮心 */
-.fly{position:fixed;bottom:-40px;font-size:20px;z-index:2;pointer-events:none;animation:fly linear forwards}
-@keyframes fly{
-  0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}
-  12%{opacity:.85}
-  100%{transform:translateY(-108vh) rotate(320deg) scale(1.1);opacity:0}
-}
+/* 信封：首屏可点开 */
+.env{position:relative;width:100%;aspect-ratio:4/3;border:1px solid color-mix(in srgb,var(--p-ink) 18%,transparent);
+  border-radius:var(--r-md);background:
+    linear-gradient(160deg,rgba(224,115,111,.10),transparent 60%),
+    color-mix(in srgb,var(--p-surface) 92%,transparent);
+  display:grid;place-items:center;cursor:pointer;overflow:hidden;transition:transform .4s cubic-bezier(.2,.6,.2,1)}
+.env:hover{transform:translateY(-2px)}
+.env svg{width:46%;height:auto;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
+.env.open{opacity:.14}
+.env__hint{position:absolute;bottom:var(--s-4);left:0;right:0;text-align:center;font-size:12px;
+  letter-spacing:.12em;color:var(--p-muted);transition:opacity .3s}
+.env.open .env__hint{opacity:0}
+/* 拆开之后的三张卡 */
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4);margin-top:var(--s-5)}
+.letter{border:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent);border-radius:var(--r-sm);
+  padding:var(--s-4);background:color-mix(in srgb,var(--p-surface) 60%,transparent);
+  opacity:0;transform:translateY(10px);transition:.6s cubic-bezier(.2,.6,.2,1)}
+.letters.on .letter{opacity:1;transform:none}
+.letters.on .letter:nth-child(2){transition-delay:.12s}
+.letters.on .letter:nth-child(3){transition-delay:.24s}
+.letter h3{font-family:var(--font-display);font-size:17px;font-weight:400;margin:0 0 8px;color:var(--p-accent)}
+.letter p{margin:0;font-size:14.5px;line-height:1.85;color:var(--p-muted)}
+/* 形态对比 */
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5);margin-top:var(--s-6)}
+.type{border-top:1px solid var(--p-ink);padding-top:var(--s-3)}
+.type h3{font-family:var(--font-display);font-size:20px;font-weight:400;margin:0 0 6px}
+.type p{margin:0;font-size:14.5px;line-height:1.8;color:var(--p-muted)}
+.type b{display:block;margin-top:10px;font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--p-accent)}
+@media(max-width:900px){.letters,.types{grid-template-columns:1fr}.env{aspect-ratio:3/2}}
+#hero-h{font-size:clamp(40px,4.4vw,60px)}
 </style>
 </head>
 <body>
-<div class="glow g1"></div>
-<div class="glow g2"></div>
-<canvas id="cv"></canvas>
 
-<div class="stage">
-  <div class="box" id="box"><div class="b"></div><div class="heart">🎁</div></div>
-  <h1 id="title"></h1>
-  <p class="sub" id="sub"></p>
-  <div class="sign" id="sign">— 一直在我心里 —</div>
-  <button class="btn" id="btn">再来一次 ✦</button>
-</div>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>给你留了一封信</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="#types">大概长什么样</a></div>
+      <div class="nav__item"><a class="nav__link" href="#price">多少钱</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">怎么给</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#how">我也想做</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet"><span class="sr-only">打开菜单</span></button>
+  </div>
+</header>
 
+<main id="top">
+
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>生日 · 周年 · 毕业 · 表白</p>
+        <h1 id="hero-h">有些话，<br>想做成能点开的</h1>
+        <p class="hero__lead">不是一张贺卡图片。是一个链接：对方打开，一句一句拆，拆到最后是一段你想说但当面说不出口的话。</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#how">我也想做一页</a><a class="btn btn--secondary" href="#types">先看看样子</a></div>
+      </div>
+      <div class="span-6 start-7" style="align-self:center">
+        <div class="env" id="env" role="button" tabindex="0" aria-expanded="false" aria-controls="letters" aria-label="拆开这封信">
+          <svg viewBox="0 0 120 92" aria-hidden="true">
+            <rect x="6" y="10" width="108" height="72" rx="4" fill="#1e151b" stroke="#e0736f" stroke-width="1.6"/>
+            <path d="M6 14 L60 52 L114 14" fill="none" stroke="#e0736f" stroke-width="1.6"/>
+            <circle cx="60" cy="52" r="7" fill="#e0736f"/>
+          </svg>
+          <div class="env__hint">点一下，拆开看看</div>
+        </div>
+        <div class="letters" id="letters" aria-live="polite">
+          <div class="letter"><h3>第一句</h3><p>认识你之后，很多普通的日子忽然有了值得记住的理由。</p></div>
+          <div class="letter"><h3>第二句</h3><p>去年冬天你借我的那件外套，我到现在还没还，也不太想还。</p></div>
+          <div class="letter"><h3>最后一句</h3><p>生日快乐。愿你今年许的每一个愿望都算数。</p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="types" aria-labelledby="types-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="types-h">三种做法，价位不一样</h2>
+        <p>都含源码和手机适配。文案我不写——写不出你俩的事，给我几句真话，我负责排。</p>
+      </div>
+      <div class="types">
+        <div class="type"><h3>单页</h3><p>一屏到底，滚动渐显，最后落在一句话上。适合当生日当天的惊喜。</p><b>¥60</b></div>
+        <div class="type"><h3>拆信</h3><p>点开信封，一句一句拆，可以放三到五段话。你现在看到的这个就是。</p><b>¥120</b></div>
+        <div class="type"><h3>时间轴</h3><p>把你们的事按时间排成一条线，配照片和地点。毕业、周年用得多。</p><b>¥180</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="price" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="price-h">钱和时间</h2>
+        <p>先付一半我就开工，做完发预览链接，满意再付尾款。看不中定金退你。</p>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="row__k">交付</div><div class="row__t">最快当天</div>
+          <div class="row__d">给完文案和照片，短的当天出，时间轴两天。急的话提前说。</div></div>
+        <div class="row"><div class="row__k">改稿</div><div class="row__t">含两次</div>
+          <div class="row__d">改字、换图、换配色都可以。改结构算新需求，另说。</div></div>
+        <div class="row"><div class="row__k">上线</div><div class="row__t">给你一个链接</div>
+          <div class="row__d">不用买服务器。发微信、发短信都行，对方点开就能看。</div></div>
+        <div class="row"><div class="row__k">隐私</div><div class="row__t">链接不公开</div>
+          <div class="row__d">页面不加密码，但地址不对外，搜索引擎抓不到。照片我不会留底。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">你要给我三样东西</h2>
+        <p>给了就能开工，不用聊很久。我话不多，你也不必有压力。</p>
+      </div>
+      <div class="cols">
+        <div><h3>一、几句话</h3><p>你真正想说的，哪怕很土。我不改你的意思，只改顺序和停顿。</p></div>
+        <div><h3>二、几张照片</h3><p>手机拍的就行，别修。没有照片也能做，只放字。</p></div>
+        <div><h3>三、什么时候要</h3><p>生日当天要就早点说。临时加急我可能排不开，会直接告诉你排不开。</p></div>
+      </div>
+      <div class="btn-row" style="margin-top:var(--s-6)">
+        <a class="btn btn--primary" href="#contact">加微信，说三句</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">把话发我就行</h2>
+        <p>直接说要哪种、什么时候要。我先看看排不排得开，排不开会直接说。</p>
+      </div>
+      <div class="contact__grid">
+        <div>
+          <p class="contact__wx">微信<b>The_tianyi</b></p>
+          <p class="t-small muted" style="margin-top:var(--s-2)">备注「信」。白天上课，晚上回。</p>
+        </div>
+        <div class="contact__qr"><img src="img/qr.png" alt="微信二维码" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>给你留了一封信</a>
+          <p class="footer__lede">一个做网页的人顺手做的小东西。武汉，2026。</p>
+        </div>
+        <div class="span-2 footer__col"><h3>看</h3><ul><li><a href="#types">形态</a></li><li><a href="#price">价格</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>做</h3><ul><li><a href="#how">要准备什么</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>回</h3><ul><li><a href="index.html">作品集</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 &nbsp; 本页为设计演示</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/system.js"></script>
+<script src="assets/motion/motion.js"></script>
+<script src="assets/layout/layout.js"></script>
+<script src="assets/backgrounds/backgrounds.js"></script>
 <script>
-/* ---------- 星空粒子 ---------- */
-const cv = document.getElementById('cv');
-const ctx = cv.getContext('2d');
-let W, H, dots = [];
-function resize(){
-  W = cv.width = innerWidth * devicePixelRatio;
-  H = cv.height = innerHeight * devicePixelRatio;
-  cv.style.width = innerWidth + 'px';
-  cv.style.height = innerHeight + 'px';
-  dots = Array.from({length: 110}, ()=>({
-    x: Math.random()*W, y: Math.random()*H,
-    r: (Math.random()*1.6+.4)*devicePixelRatio,
-    vx: (Math.random()-.5)*.22*devicePixelRatio,
-    vy: (Math.random()-.5)*.22*devicePixelRatio,
-    a: Math.random()*.6+.2
-  }));
+const env = document.getElementById('env');
+const letters = document.getElementById('letters');
+function openIt(){
+  env.classList.add('open');
+  env.setAttribute('aria-expanded','true');
+  letters.classList.add('on');
 }
-addEventListener('resize', resize); resize();
-
-function loop(){
-  ctx.clearRect(0,0,W,H);
-  // 连线
-  for(let i=0;i<dots.length;i++){
-    const d = dots[i];
-    d.x += d.vx; d.y += d.vy;
-    if(d.x<0||d.x>W) d.vx*=-1;
-    if(d.y<0||d.y>H) d.vy*=-1;
-    ctx.beginPath();
-    ctx.arc(d.x, d.y, d.r, 0, 7);
-    ctx.fillStyle = `rgba(255,255,255,${d.a})`;
-    ctx.fill();
-    for(let j=i+1;j<dots.length;j++){
-      const e = dots[j];
-      const dx = d.x-e.x, dy = d.y-e.y;
-      const dist = Math.hypot(dx,dy);
-      const max = 118 * devicePixelRatio;
-      if(dist < max){
-        ctx.beginPath();
-        ctx.moveTo(d.x,d.y); ctx.lineTo(e.x,e.y);
-        ctx.strokeStyle = `rgba(255,140,190,${(1-dist/max)*.20})`;
-        ctx.lineWidth = devicePixelRatio*.7;
-        ctx.stroke();
-      }
-    }
-  }
-  requestAnimationFrame(loop);
-}
-loop();
-
-/* ---------- 打字机 ---------- */
-const TITLE = '有些话，想在今天告诉你';
-const SUB = '认识你之后，很多普通的日子\n忽然有了值得记住的理由。\n\n生日快乐。\n愿你今年的每一个愿望都算数。';
-const titleEl = document.getElementById('title');
-const subEl = document.getElementById('sub');
-
-let typeTimer;
-function typeLine(str, el, speed, done){
-  let i = 0;
-  el.innerHTML = '<span class="cur">|</span>';
-  clearInterval(typeTimer);
-  typeTimer = setInterval(()=>{
-    i++;
-    el.innerHTML = str.slice(0,i) + (i<str.length ? '<span class="cur">|</span>' : '');
-    if(i>=str.length){ clearInterval(typeTimer); done && done(); }
-  }, speed);
-}
-
-/* ---------- 流程 ---------- */
-let started = false;
-function start(){
-  if(started) return;
-  started = true;
-
-  document.getElementById('box').classList.add('open');
-  document.getElementById('btn').classList.remove('on');
-  document.getElementById('sub').classList.remove('on');
-  document.getElementById('sign').classList.remove('on');
-
-  setTimeout(()=>{
-    typeLine(TITLE, titleEl, 105, ()=>{
-      setTimeout(()=>{
-        subEl.textContent = SUB;
-        subEl.classList.add('on');
-        document.getElementById('sign').classList.add('on');
-        setTimeout(()=> document.getElementById('btn').classList.add('on'), 900);
-        burst(28);
-      }, 320);
-    });
-  }, 620);
-}
-
-/* ---------- 爱心飘升 ---------- */
-const EMO = ['💗','💖','✨','💫','🌸','💕'];
-function burst(n){
-  for(let i=0;i<n;i++){
-    setTimeout(()=>{
-      const s = document.createElement('div');
-      s.className = 'fly';
-      s.textContent = EMO[Math.floor(Math.random()*EMO.length)];
-      s.style.left = Math.random()*100 + 'vw';
-      s.style.fontSize = (Math.random()*16+14) + 'px';
-      s.style.animationDuration = (Math.random()*3+5) + 's';
-      document.body.appendChild(s);
-      setTimeout(()=>s.remove(), 8600);
-    }, i*110);
-  }
-}
-
-/* ---------- 交互 ---------- */
-document.getElementById('box').onclick = start;
-document.getElementById('btn').onclick = ()=>{
-  started = false;
-  document.getElementById('box').classList.add('open');
-  setTimeout(()=>{
-    document.getElementById('box').classList.remove('open');
-    start();
-  }, 100);
-};
-
-// 点击任意处撒心
-document.addEventListener('click', e=>{
-  if(e.target.id === 'box') return;
-  for(let i=0;i<5;i++){
-    const s = document.createElement('div');
-    s.className = 'fly';
-    s.textContent = EMO[Math.floor(Math.random()*EMO.length)];
-    s.style.left = (e.clientX + (Math.random()*60-30)) + 'px';
-    s.style.bottom = (innerHeight - e.clientY) + 'px';
-    s.style.animationDuration = '3s';
-    document.body.appendChild(s);
-    setTimeout(()=>s.remove(), 3200);
-  }
-});
+env.addEventListener('click', openIt);
+env.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openIt(); } });
 </script>
 </body>
 </html>

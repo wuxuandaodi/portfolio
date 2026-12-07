@@ -1,212 +1,215 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-type="place" data-radius="soft" data-buttons="block" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="网页定制：作业页、社团招新、活动落地、店铺点单、课设系统。30 元起，当天出稿，手机适配，源码全交。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拾光茶饮 · 校园店点单</title>
+<meta name="description" content="武汉华夏理工学院西门的奶茶店：手作鲜奶茶，现煮茶底。早上十点到晚上十点，二十分钟送到宿舍楼下。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="前端页面定制 · 作品集">
-<meta property="og:description" content="5 个能直接点开的作品，不是截图。30 元起，当天出稿，手机端适配。">
-<meta property="og:image" content="https://wuxuandaodi.github.io/portfolio/img/og-cover.png">
-<meta property="og:url" content="https://wuxuandaodi.github.io/portfolio/">
-<meta name="twitter:card" content="summary_large_image">
-<title>拾光茶饮 · 在线点单</title>
+<meta property="og:title" content="拾光茶饮 · 手作鲜奶茶">
+<meta property="og:description" content="现煮茶底，鲜奶现打。校园里二十分钟送到宿舍楼下。">
+<meta property="og:image" content="img/w2.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a8642f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6efe6">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/pages.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--cream:#fdf8f1;--brown:#3b2a20;--milk:#e8d9c5;--accent:#c8734c;--green:#5b8c6e}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--cream);color:var(--brown);padding-bottom:96px}
-.app{max-width:520px;margin:0 auto;background:#fff;min-height:100vh;position:relative}
-
-/* 头图 */
-.cover{position:relative;height:250px;overflow:hidden;background:linear-gradient(140deg,#4a3428,#8a5f42 55%,#c8734c)}
-.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 22%,rgba(255,235,200,.45),transparent 55%)}
-.cover .txt{position:absolute;left:24px;bottom:26px;z-index:2;color:#fff}
-.cover h1{font-size:26px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:9px}
-.cover .open{font-size:11px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:3px 9px;border-radius:999px;font-weight:600;letter-spacing:0}
-.cover p{margin-top:9px;font-size:12.5px;opacity:.82;line-height:1.7}
-.cover .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
-.b1{width:170px;height:170px;right:-40px;top:-40px}
-.b2{width:110px;height:110px;right:60px;top:90px;background:rgba(255,255,255,.06)}
-
-/* 胶囊导航 */
-.tabs{position:sticky;top:0;z-index:20;background:#fff;display:flex;gap:8px;padding:12px 16px;overflow-x:auto;box-shadow:0 1px 0 #f0e8de;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;padding:8px 16px;border-radius:999px;background:#f6efe6;color:#8b7663;font-size:13px;font-weight:600;cursor:pointer;transition:.22s;border:0;font-family:inherit}
-.tab.on{background:var(--brown);color:#fff}
-
-/* 商品 */
-.list{padding:6px 16px 20px}
-.cat{font-size:12px;font-weight:800;letter-spacing:2px;color:#b3a291;margin:22px 0 12px}
-.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed #f0e8de}
-.item:last-child{border-bottom:0}
-.thumb{width:76px;height:76px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;overflow:hidden}
-.t1{background:linear-gradient(150deg,#f3e3d0,#e0c3a2)}
-.t2{background:linear-gradient(150deg,#d9e8dc,#aecdb6)}
-.t3{background:linear-gradient(150deg,#f5e0e6,#e3b8c6)}
-.t4{background:linear-gradient(150deg,#e2e6f2,#b9c2dc)}
-.info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
-.info h3{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:6px}
-.badge{font-size:10px;font-weight:700;color:#fff;background:var(--accent);padding:2px 6px;border-radius:4px;letter-spacing:0}
-.badge.g{background:var(--green)}
-.info p{font-size:12px;color:#a2917f;margin-top:5px;line-height:1.5}
-.row{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
-.price{font-size:16px;font-weight:900;color:var(--accent)}
-.price small{font-size:11px;font-weight:600}
-.add{width:28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;border:0;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;font-family:inherit}
-.add:active{transform:scale(.88)}
-.qty{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800}
-.qty button{width:24px;height:24px;border-radius:50%;border:1.5px solid #e5d9cb;background:#fff;color:var(--brown);font-size:15px;cursor:pointer;line-height:1;font-family:inherit}
-.qty button:active{background:#f6efe6}
-
-/* 底栏 */
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:#fff;border-top:1px solid #f0e8de;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;z-index:30}
-.cart{display:flex;align-items:center;gap:10px;flex:1}
-.ico{width:46px;height:46px;border-radius:50%;background:var(--brown);display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;transition:.3s}
-.ico.pump{animation:pump .4s}
-@keyframes pump{0%,100%{transform:scale(1)}45%{transform:scale(1.16)}}
-.dot{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff;transform:scale(0);transition:.28s cubic-bezier(.34,1.56,.64,1)}
-.dot.show{transform:scale(1)}
-.total{font-size:11px;color:#a2917f;line-height:1.4}
-.total b{display:block;font-size:19px;color:var(--brown);font-weight:900}
-.pay{padding:13px 28px;border-radius:999px;border:0;background:var(--brown);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.22s}
-.pay:disabled{background:#e5d9cb;cursor:not-allowed}
-.pay:not(:disabled):active{transform:scale(.96)}
-
-/* 弹层 */
-.mask{position:fixed;inset:0;background:rgba(30,20,14,.42);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.28s;z-index:40}
-.mask.on{opacity:1;pointer-events:auto}
-.toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);background:rgba(30,20,14,.9);color:#fff;padding:16px 26px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;text-align:center;line-height:1.7}
-.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+:root{
+  --p-bg:#f6efe6; --p-surface:#efe5d8; --p-ink:#2a211a; --p-muted:#6d5f52;
+  --p-accent:#a8642f; --p-accent-ink:#fdf8f2; --p-action:#2a211a; --p-action-ink:#f6efe6;
+  --p-inv-bg:#2a211a; --p-inv-surface:#3a2e24; --p-inv-ink:#f6efe6; --p-inv-muted:#b6a799;
+  --p-inv-accent:#d99a5b; --p-inv-accent-ink:#2a211a; --p-inv-action:#d99a5b; --p-inv-action-ink:#2a211a;
+  --font-display:"Source Serif 4",Georgia,"Songti SC","STSong",SimSun,serif;
+  --font-text:"Libre Franklin",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  --display-weight:400
+}
+/* 菜单：价目表 */
+.menu{margin-top:var(--s-6);border-top:2px solid var(--p-ink)}
+.menu__row{display:grid;grid-template-columns:1fr auto;gap:var(--s-3) var(--s-4);align-items:baseline;
+  padding:var(--s-4) 0;border-bottom:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent)}
+.menu__name{font-family:var(--font-display);font-size:22px}
+.menu__name em{font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--p-accent);margin-left:10px;vertical-align:2px}
+.menu__price{font-family:var(--font-display);font-size:22px;white-space:nowrap}
+.menu__desc{grid-column:1;font-size:14.5px;color:var(--p-muted);line-height:1.6;margin-top:2px}
+/* 杯型示意 */
+.cup{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;
+  background:linear-gradient(180deg,#efe5d8,#e4d6c4);display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--p-ink) 12%,transparent)}
+.cup svg{width:52%;height:auto}
+/* 门店信息 */
+.info{margin-top:var(--s-5);display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s-6);align-items:start}
+.info dl{display:grid;grid-template-columns:88px 1fr;gap:10px var(--s-4);margin:0}
+.info dt{font-size:12.5px;letter-spacing:.1em;color:var(--p-accent);padding-top:3px}
+.info dd{margin:0;font-size:15.5px;line-height:1.7}
+@media(max-width:900px){.info{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="cover">
-    <div class="blob b1"></div><div class="blob b2"></div>
-    <div class="txt">
-      <h1>拾光茶饮 <span class="open">营业中</span></h1>
-      <p>手作鲜奶茶 · 现煮茶底 · 校园店<br>今日主推：桂花乌龙鲜奶</p>
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>拾光茶饮</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="#menu">菜单</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">怎么点</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">常问</a></div>
+      <div class="nav__item"><a class="nav__link" href="#store">门店</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#menu">看菜单</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet"><span class="sr-only">打开菜单</span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>营业中 · 今天卖到二十二点</p>
+        <h1 id="hero-h">茶是现煮的<br>奶是当天打的</h1>
+        <p class="hero__lead">西门进来第三家，蓝棚子。上午十点开门，晚上十点收。二十分钟送到宿舍楼下，晚了不接单。</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#menu">看今天有什么</a><a class="btn btn--secondary" href="#how">怎么点</a></div>
+      </div>
+      <div class="hero__media span-6 start-7" style="display:flex;align-items:center">
+        <div class="cup" style="width:100%">
+          <svg viewBox="0 0 120 150" aria-label="招牌桂花乌龙鲜奶的杯型示意" role="img">
+            <defs><linearGradient id="tea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e8d3b6"/><stop offset="1" stop-color="#c69a63"/></linearGradient></defs>
+            <path d="M26 26 h68 l-8 104 a12 12 0 0 1 -12 11 h-28 a12 12 0 0 1 -12 -11 z" fill="#fdf8f2" stroke="#2a211a" stroke-width="2"/>
+            <path d="M31 62 h58 l-6 68 a8 8 0 0 1 -8 7 h-30 a8 8 0 0 1 -8 -7 z" fill="url(#tea)"/>
+            <circle cx="46" cy="80" r="3" fill="#7a4a22" opacity=".55"/>
+            <circle cx="64" cy="92" r="2.4" fill="#7a4a22" opacity=".45"/>
+            <circle cx="55" cy="104" r="2.8" fill="#7a4a22" opacity=".5"/>
+            <rect x="22" y="18" width="76" height="10" rx="5" fill="#2a211a"/>
+            <path d="M60 128 v14" stroke="#2a211a" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="menu-h">今天这五样</h2>
+        <p>茶底每天早上现煮，卖完就没了。加料另算：珍珠两块，奶盖三块，少冰不加钱。</p>
+      </div>
+      <div class="menu">
+        <div class="menu__row"><div class="menu__name">桂花乌龙鲜奶<em>招牌</em></div><div class="menu__price">¥15</div>
+          <div class="menu__desc">武夷乌龙打底，当日鲜奶，最后撒一撮干桂花。凉的热的都好喝。</div></div>
+        <div class="menu__row"><div class="menu__name">黑糖珍珠鲜奶<em>热销</em></div><div class="menu__price">¥16</div>
+          <div class="menu__desc">黑糖现熬，珍珠现煮，只做中杯。每天下午三点后容易卖完。</div></div>
+        <div class="menu__row"><div class="menu__name">鸭屎香单丛</div><div class="menu__price">¥12</div>
+          <div class="menu__desc">冷泡八小时，回甘明显，不加糖也不苦。适合夏天。</div></div>
+        <div class="menu__row"><div class="menu__name">茉莉绿茶</div><div class="menu__price">¥10</div>
+          <div class="menu__desc">三窨茉莉，最便宜的一款，也是我们自己喝得最多的。</div></div>
+        <div class="menu__row"><div class="menu__name">柠檬水<em>夏季限定</em></div><div class="menu__price">¥8</div>
+          <div class="menu__desc">现切柠檬，一整个进去。十一月之后下架。</div></div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="tabs">
-    <button class="tab on" data-c="all">全部</button>
-    <button class="tab" data-c="milk">鲜奶茶</button>
-    <button class="tab" data-c="tea">纯茶</button>
-    <button class="tab" data-c="fruit">果茶</button>
-    <button class="tab" data-c="snack">小食</button>
-  </div>
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">怎么点</h2>
+        <p>现在只能微信下单。小程序在做了，还没做完，做完会在群里说。</p>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="row__k">第一步</div><div class="row__t">加店长微信</div>
+          <div class="row__d">备注「点单」，通过之后直接说：杯型、冷热、甜度、加不加料、几杯。</div></div>
+        <div class="row"><div class="row__k">第二步</div><div class="row__t">转账或到店付</div>
+          <div class="row__d">先转钱我们才做，不是不信任，是怕做好了人不来。</div></div>
+        <div class="row"><div class="row__k">第三步</div><div class="row__t">二十分钟送到</div>
+          <div class="row__d">送到宿舍楼下打电话。下雨天会慢，别催，只有我一个人跑。</div></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="list" id="list"></div>
-</div>
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-h">常问的几句</h2>
+        <p>都是这半年被问最多的，直接写在这儿省得重复回答。</p>
+      </div>
+      <div class="cols">
+        <div><h3>能少糖吗</h3><p>能。默认七分糖，可以改三分和无糖。无糖的话茶味会重一点，介意就别点。</p></div>
+        <div><h3>送不进校门怎么办</h3><p>送到校门口，你出来拿。学校不让外卖进，我们也没办法。</p></div>
+        <div><h3>能不能开发票</h3><p>小本生意，开不了。要报销的话我建议你别点。</p></div>
+      </div>
+    </div>
+  </section>
 
-<div class="mask" id="mask"></div>
-<div class="toast" id="toast"></div>
-
-<div class="bar">
-  <div class="cart">
-    <div class="ico" id="ico">🧋<span class="dot" id="dot">0</span></div>
-    <div class="total">合计<b>¥<span id="sum">0</span></b></div>
-  </div>
-  <button class="pay" id="pay" disabled>去结算</button>
-  <div style="text-align:center;font-size:11px;color:#a89c88;margin-top:6px">演示：不会真的下单，也收不到钱</div>
-</div>
-
-<script>
-const DATA = [
-  {cat:'milk',icon:'🧋',cls:'t1',name:'桂花乌龙鲜奶',desc:'现煮乌龙 + 鲜奶 + 手打桂花蜜',price:15,badge:'招牌',bc:''},
-  {cat:'milk',icon:'🥛',cls:'t1',name:'黑糖珍珠鲜奶',desc:'手炒黑糖 · 珍珠现煮 · 每日限量',price:16,badge:'热销',bc:'g'},
-  {cat:'tea',icon:'🍵',cls:'t2',name:'鸭屎香单丛',desc:'冷泡 8 小时 · 回甘清冽 · 0 糖',price:12,badge:'',bc:''},
-  {cat:'tea',icon:'🌿',cls:'t2',name:'茉莉绿茶',desc:'三窨茉莉 · 清爽解腻',price:10,badge:'',bc:''},
-  {cat:'fruit',icon:'🍑',cls:'t3',name:'满杯蜜桃乌龙',desc:'整颗水蜜桃 · 现切现打 · 当季限定',price:18,badge:'当季',bc:''},
-  {cat:'fruit',icon:'🍋',cls:'t3',name:'手打柠檬茶',desc:'香水柠檬 · 冰摇 30 秒',price:14,badge:'',bc:''},
-  {cat:'snack',icon:'🥐',cls:'t4',name:'可颂三明治',desc:'现烤可颂 · 火腿芝士蛋',price:13,badge:'',bc:''},
-  {cat:'snack',icon:'🍰',cls:'t4',name:'巴斯克芝士',desc:'现切 · 冷藏 4 小时以上',price:16,badge:'新品',bc:'g'}
-];
-
-const cart = {};       // id -> qty
-const listEl = document.getElementById('list');
-let filter = 'all';
-
-function render(){
-  const arr = DATA.map((d,i)=>({...d,i})).filter(d=> filter==='all' || d.cat===filter);
-  listEl.innerHTML = arr.map(d=>{
-    const q = cart[d.i] || 0;
-    const ctrl = q>0
-      ? `<div class="qty"><button onclick="chg(${d.i},-1)">−</button><span>${q}</span><button onclick="chg(${d.i},1)">+</button></div>`
-      : `<button class="add" onclick="chg(${d.i},1)">+</button>`;
-    return `<div class="item">
-      <div class="thumb ${d.cls}">${d.icon}</div>
+  <section class="section" id="store" aria-labelledby="store-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="store-h">店在哪儿</h2>
+        <p>西门进来第三家，蓝棚子那间。门口有个手写的牌子，字是我自己写的。</p>
+      </div>
       <div class="info">
         <div>
-          <h3>${d.name}${d.badge?`<span class="badge ${d.bc}">${d.badge}</span>`:''}</h3>
-          <p>${d.desc}</p>
+          <dl>
+            <dt>地址</dt><dd>武汉华夏理工学院西门内 20 米 · 第三间</dd>
+            <dt>时间</dt><dd>每天 10:00 — 22:00，周一下午休息</dd>
+            <dt>电话</dt><dd>微信 the_tea_shop</dd>
+            <dt>配送</dt><dd>校内二十分钟，校外不送</dd>
+          </dl>
         </div>
-        <div class="row"><span class="price"><small>¥</small>${d.price}</span>${ctrl}</div>
+        <div class="note" style="margin:0">
+          <strong>今天的库存</strong><br>
+          鲜奶 12 杯份 · 珍珠还剩半锅 · 桂花乌龙茶底充足<br>
+          卖完会在群里说一声，不用天天问。
+        </div>
       </div>
-    </div>`;
-  }).join('');
-}
+    </div>
+  </section>
 
-function chg(i, n){
-  cart[i] = Math.max(0, (cart[i]||0) + n);
-  if(!cart[i]) delete cart[i];
-  render(); sync();
-  if(n>0) pulse();
-}
+</main>
 
-let pulseTimer;
-function pulse(){
-  const ico = document.getElementById('ico');
-  ico.classList.remove('pump');
-  void ico.offsetWidth;
-  ico.classList.add('pump');
-}
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">想喝就发消息</h2>
+        <p>说清楚杯型、冷热、甜度、几杯。我看到就回，做之前会跟你确认一遍价钱。</p>
+      </div>
+      <div class="contact__grid">
+        <div>
+          <p class="contact__wx">店长微信<b>the_tea_shop</b></p>
+          <p class="t-small muted" style="margin-top:var(--s-2)">备注「点单」。白天在店里忙，回得慢，别急。</p>
+        </div>
+        <div class="contact__qr"><img src="img/qr.png" alt="店长微信二维码" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>拾光茶饮</a>
+          <p class="footer__lede">武汉华夏理工学院西门 · 2021 年开到现在 · 一个人一间店。</p>
+        </div>
+        <div class="span-2 footer__col"><h3>点</h3><ul><li><a href="#menu">菜单</a></li><li><a href="#how">怎么点</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>问</h3><ul><li><a href="#faq">常问</a></li><li><a href="#store">门店</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>回</h3><ul><li><a href="index.html">作品集</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 拾光茶饮 &nbsp; 本页为设计演示，下单功能为示意</span></div>
+    </div>
+  </div>
+</footer>
 
-function sync(){
-  let count = 0, sum = 0;
-  for(const k in cart){
-    count += cart[k];
-    sum += cart[k] * DATA[k].price;
-  }
-  const dot = document.getElementById('dot');
-  dot.textContent = count;
-  dot.classList.toggle('show', count>0);
-  document.getElementById('sum').textContent = sum;
-  const pay = document.getElementById('pay');
-  pay.disabled = count===0;
-  pay.textContent = count>0 ? `去结算 (${count})` : '去结算';
-}
-
-document.querySelectorAll('.tab').forEach(t=>{
-  t.onclick = ()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
-    t.classList.add('on');
-    filter = t.dataset.c;
-    render();
-  };
-});
-
-function toast(msg){
-  const el = document.getElementById('toast');
-  el.innerHTML = msg;
-  el.classList.add('on');
-  clearTimeout(el._t);
-  el._t = setTimeout(()=>el.classList.remove('on'), 2200);
-}
-
-document.getElementById('pay').onclick = ()=>{
-  let lines = [];
-  for(const k in cart) lines.push(`${DATA[k].name} ×${cart[k]}`);
-  const total = document.getElementById('sum').textContent;
-  toast(`演示订单已生成（没有真的发出去）<br><span style="font-size:12px;opacity:.75;font-weight:400">${lines.join(' / ')}<br>共 ¥${total} · 真实使用要接后厨打印机或小程序下单接口</span>`);
-  setTimeout(()=>{
-    for(const k in cart) delete cart[k];
-    render(); sync();
-  }, 1400);
-};
-
-render(); sync();
-</script>
+<script src="assets/system.js"></script>
+<script src="assets/motion/motion.js"></script>
+<script src="assets/layout/layout.js"></script>
+<script src="assets/backgrounds/backgrounds.js"></script>
 </body>
 </html>
